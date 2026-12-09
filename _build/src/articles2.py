@@ -200,9 +200,9 @@ body="""
 <h2>Who can play</h2>
 <p>Boys and girls ages 3–8, in three divisions: <strong>3–4, 5–6, and 7–8</strong>. No tryouts — every child plays.</p>
 <h2>When and where</h2>
-<p>We anticipate a <strong>six-week season on Saturday mornings</strong>. We're finalizing fields in the East Valley, and the exact location and start date will be announced soon.</p>
+<p>Games run on Saturdays from April 3 through May 15, 2027, from 8:00 a.m. to 11:30 a.m. The season includes six game weeks and one extra Saturday for weather makeups. Games are at McQueen Park.</p>
 <h2>Cost and ESA</h2>
-<p>Registration pricing is still being finalized, and we're committed to keeping it affordable. We're an approved <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA vendor</a>.</p>
+<p>Early Bird registration is $100 per child through January 17, 2027. Regular registration is $120 per child starting January 18. Registration closes March 1, 2027. We're an approved <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA vendor</a>.</p>
 <h2>Faith-centered, open to all</h2>
 <p>Practices and games will include prayer and an emphasis on virtue and sportsmanship. Families of all faiths are welcome.</p>
 <h2>Who we serve</h2>
