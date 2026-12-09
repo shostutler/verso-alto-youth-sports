@@ -121,7 +121,7 @@ def nav(section, current):
     def dd(key, label, items):
         return f'<div class="dd">{t(key, label)}<div class="dd-menu">{items}</div></div>'
     sport_items = ''.join(f'<a href="@{ROUTES[s["key"]]}"><svg><use href="#{s["icon"]}"/></svg><span>{s["name"]}<small class="{"live" if s.get("live") else ""}">{s["status"]}</small></span></a>' for s in SPORTS) + f'<hr/><a class="plain" href="@/sports/">All sports →</a>'
-    about_items = f'<a class="plain" href="@/about/">About us</a><a class="plain" href="@/service-area/">Service area</a><a class="plain" href="@/blog/">Blog</a>'
+    about_items = f'<a class="plain" href="@/about/">About us</a><a class="plain" href="@/blog/">Blog</a>'
     faq_items = f'<a class="plain" href="@/faq/">FAQ</a><a class="plain" href="@/policies/">Policies &amp; Forms</a><a class="plain" href="@/policies/privacy/">Privacy Policy</a><a class="plain" href="@/policies/refund/">Refund Policy</a>'
     sup_items = f'<a class="plain" href="@/support/#give-once">One-time gift</a><a class="plain" href="@/support/#monthly">Monthly giving</a><a class="plain" href="@/support/#sponsors">Sponsors</a><a class="plain" href="@/support/#other-ways">Other ways to help</a>'
     desktop = f'''<nav class="tabs" id="tabs" aria-label="Main"><span class="pill"></span>
@@ -138,7 +138,7 @@ def nav(section, current):
     mobile = f'''<nav id="mobileMenu" aria-label="Mobile">
   {mi('home','Home')}
   {mg('sports','Sports',sports_links)}
-  {mg('about','About',[('/about/','About us'),('/service-area/','Service area'),('/blog/','Blog')])}
+  {mg('about','About',[('/about/','About us'),('/blog/','Blog')])}
   {mi('blog','Blog')}
   {mg('faq','FAQ',[('/faq/','FAQ'),('/policies/','Policies &amp; Forms'),('/policies/privacy/','Privacy Policy'),('/policies/refund/','Refund Policy')])}
   {mg('support','Support',[('/support/','Ways to give'),('/support/#give-once','One-time gift'),('/support/#monthly','Monthly giving'),('/support/#sponsors','Sponsors')])}
@@ -276,7 +276,6 @@ home_extra = f'''
         <h2 class="display">Close to <span class="grad">home</span></h2>
         <p>Spring 2027 soccer runs April 3–May 15 at McQueen Park, with games on Saturdays from 8:00 a.m. to 11:30 a.m. The season includes six game weeks and one weather makeup Saturday. <a href="@/sports/soccer/">See soccer and registration details</a>.</p>
       </div>
-      <div class="city-strip reveal"><a class="chip" href="@/service-area/">Areas We Serve →</a></div>
     </div>
   </section>
   <section class="sec" style="padding-top:0">
@@ -320,7 +319,7 @@ for key, title, desc in [
 ab = sec('about')
 ab = ab.replace('<span class="eyebrow">About us</span>', '<nav class="crumbs"><a href="@/">Home</a><span class="sep">/</span><span>About</span></nav>\n      <span class="eyebrow">About us</span>')
 ab = ab.replace('<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>',
- '<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>\n        <p style="color:var(--muted);margin-top:1rem">Based in Gilbert and serving families across Arizona\'s East Valley — including <a href="@/service-area/#mesa" style="color:var(--gold);font-weight:700">Mesa</a>, <a href="@/service-area/#chandler" style="color:var(--gold);font-weight:700">Chandler</a>, <a href="@/service-area/#queen-creek" style="color:var(--gold);font-weight:700">Queen Creek</a> and <a href="@/service-area/#tempe" style="color:var(--gold);font-weight:700">Tempe</a> — we\'re starting with <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> and growing into an all-sport league. Read our story on the <a href="@/blog/" style="color:var(--gold);font-weight:700">blog</a>.</p>')
+ '<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>\n        <p style="color:var(--muted);margin-top:1rem">Based in Gilbert and serving families across Arizona\'s East Valley — including Mesa, Chandler, Queen Creek and Tempe — we\'re starting with <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> and growing into an all-sport league. Read our story on the <a href="@/blog/" style="color:var(--gold);font-weight:700">blog</a>.</p>')
 page('/about/', 'About Us — Faith-Based Youth Sports in Arizona', 'Verso Alto Youth Sports, Inc. is an Arizona 501(c)(3) nonprofit providing affordable, Christ-centered youth sports for East Valley families. Inspired by St. Pier Giorgio Frassati.', ab, 'about')
 
 # FAQ
