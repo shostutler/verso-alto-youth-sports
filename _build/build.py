@@ -52,7 +52,7 @@ def city_links(h):
     return re.sub(r'@/service-area/#([a-z0-9-]+)', lambda m: f'@/service-area/{m.group(1)}/' if m.group(1) in CITY_SLUGS else m.group(0), h)
 
 def resolve(htmltext, frm):
-    htmltext = city_links(htmltext)
+    htmltext = city_links(htmltext).replace('@' + '/sports/football/', '@' + ROUTES['football'])
     return re.sub(r'(href|src)="@(/[^"]*)"', lambda m: f'{m.group(1)}="{rel(frm, m.group(2))}"', htmltext)
 
 def conv_hash_links(h):
@@ -148,8 +148,6 @@ def nav(section, current):
     return desktop, mobile
 
 def footer():
-    cities = ['Gilbert', 'Mesa', 'Chandler', 'Queen Creek', 'Tempe', 'Scottsdale']
-    clinks = ''.join(f'<li><a href="@/service-area/#{slug(c)}">{c}</a></li>' for c in cities)
     return f'''<footer>
   <svg class="fmtn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#12264a" d="M0 120V70l160-50 140 40 180-60 160 70 200-60 160 50 180-40 260 60v40z"/></svg>
   <div class="fbody">
@@ -159,8 +157,8 @@ def footer():
         <p style="color:var(--muted);margin-top:1.2rem;max-width:360px">A Christ-centered, nonprofit youth sports league serving families in Gilbert, Mesa, Chandler, Queen Creek and across Arizona's East Valley. Faith · Community · Sports. To the Heights!</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
-      <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/football/">Flag Football (coming soon)</a></li><li><a class="interest" href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
-      <div><h4>Serving</h4><ul>{clinks}<li><a href="@/service-area/">All Maricopa County cities →</a></li></ul></div>
+      <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/flag-football/">Flag Football (coming soon)</a></li><li><a class="interest" href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
+      <div><h4>Serving</h4><ul><li><a href="@/service-area/">Areas We Serve</a></li></ul></div>
       <div><h4>Families</h4><ul><li><a href="@/policies/">Policies &amp; Forms</a></li><li><a href="@/policies/privacy/">Privacy Policy</a></li><li><a href="@/policies/refund/">Refund Policy</a></li><li><a href="mailto:info@versoaltoyouthsports.com">Email us</a></li><li><a href="tel:+14804930639">(480) 493-0639</a></li></ul></div>
     </div>
     <div class="wrap"><div class="fbig">Verso l'Alto</div>
@@ -192,8 +190,27 @@ def render(p):
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     redirect = ''
     if p['home']:
-        m = {k: v for k, v in ROUTES.items() if k != 'home'}
-        redirect = '<script>(function(){var m=' + json.dumps({k: rel('/', v) for k, v in m.items()}) + ';var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>'
+        legacy_routes = {p['path'].strip('/'): p['path'] for p in PAGES if p['path'] != '/'}
+        legacy_routes.update({k: v for k, v in ROUTES.items() if k != 'home'})
+        legacy_routes['sports/football'] = ROUTES['football']
+        mapping = json.dumps({k: rel('/', v) for k, v in legacy_routes.items()})
+        redirect = r"""<script>
+(() => {
+  const fragment = location.hash.slice(1);
+  const queryStart = fragment.indexOf('?');
+  let route = (queryStart === -1 ? fragment : fragment.slice(0, queryStart)).replace(/^\/+|\/+$/g, '');
+  const query = queryStart === -1 ? location.search : fragment.slice(queryStart);
+  const routes = """ + mapping + """;
+  let anchor = '';
+  while (route && !Object.hasOwn(routes, route)) {
+    const slash = route.lastIndexOf('/');
+    if (slash < 0) return;
+    anchor = route.slice(slash + 1) + (anchor ? '/' + anchor : '');
+    route = route.slice(0, slash);
+  }
+  if (route) location.replace(routes[route] + query + (anchor ? '#' + anchor : ''));
+})();
+</script>"""
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -249,8 +266,7 @@ INTEREST_BTN = lambda cls='btn btn-gold', label='Join the Interest List': f'<a c
 home = sec('home').replace('<div class="sports-grid" data-sportcards></div>', f'<div class="sports-grid">{sport_cards()}</div>')
 home = home.replace('<p>A Christ-centered youth sports program built to help foster growth in faith, build community, and strive for greatness.</p>',
  '<p>A Christ-centered youth sports program built to help foster growth in faith, build community, and strive for greatness — right here in Arizona\'s East Valley.</p>', 1)
-east = [c['name'] for c in CITIES if c['region'] == 'east-valley']
-strip = ''.join(f'<a class="chip" href="@/service-area/#{slug(c)}">{c}</a>' for c in east) + '<a class="chip" href="@/service-area/">All Maricopa County cities →</a>'
+
 latest = ''.join(post_card(a, i) for i, a in enumerate(ARTICLES[:3]))
 home_extra = f'''
   <section class="sec" style="padding-top:0">
@@ -258,9 +274,9 @@ home_extra = f'''
       <div class="sec-head center reveal">
         <span class="eyebrow" style="justify-content:center">Serving the East Valley</span>
         <h2 class="display">Close to <span class="grad">home</span></h2>
-        <p>Saturday-morning youth soccer for families in Gilbert, Mesa, Chandler, Queen Creek, Tempe and neighboring Arizona communities.</p>
+        <p>Saturday-morning youth soccer for families across Arizona’s East Valley.</p>
       </div>
-      <div class="city-strip reveal">{strip}</div>
+      <div class="city-strip reveal"><a class="chip" href="@/service-area/">Areas We Serve →</a></div>
     </div>
   </section>
   <section class="sec" style="padding-top:0">
@@ -479,7 +495,7 @@ for ci, c in enumerate(CITIES):
           <li><b>County</b><span>Maricopa County</span></li>
           <li><b>Area</b><span>{esc(c['region_name'])}</span></li>
           <li><b>Now forming</b><span><a href="@/sports/soccer/">Co-ed soccer, ages 3–8</a> · Spring 2027</span></li>
-          <li><b>Coming soon</b><span><a href="@/sports/baseball/">Baseball</a>, <a href="@/sports/basketball/">basketball</a>, <a href="@/sports/football/">flag football</a></span></li>
+          <li><b>Coming soon</b><span><a href="@/sports/baseball/">Baseball</a>, <a href="@/sports/basketball/">basketball</a>, <a href="@/sports/flag-football/">flag football</a></span></li>
           <li><b>Tryouts</b><span>None — every child plays</span></li>
           <li><b>Payment</b><span>Affordable · <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA accepted</a></span></li>
         </ul>
