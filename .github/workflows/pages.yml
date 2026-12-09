@@ -1,0 +1,39 @@
+name: Deploy Verso Alto website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build static pages
+        run: python3 _build/build.py _site
+      - name: Check internal links
+        run: |
+          python3 _build/checklinks.py _site | tee link-report.txt
+          head -n 1 link-report.txt | grep -Eq '^links checked [0-9]+ bad 0$'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
