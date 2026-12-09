@@ -202,7 +202,7 @@ body="""
 <h2>When and where</h2>
 <p>Games run on Saturdays from April 3 through May 15, 2027, from 8:00 a.m. to 11:30 a.m. The season includes six game weeks and one extra Saturday for weather makeups. Games are at McQueen Park.</p>
 <h2>Cost and ESA</h2>
-<p>Spring 2027 soccer registration opens January 1, 2027. Early Bird pricing is $100 per child through January 17. Regular registration is $120 per child starting January 18. Registration closes March 1, 2027. We're an approved <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA vendor</a>.</p>
+<p>Spring 2027 soccer registration opens January 1, 2027. Early Bird pricing is $100 per child through January 24. Regular registration is $120 per child starting January 25. Registration closes March 1, 2027. We're an approved <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA vendor</a>.</p>
 <h2>Faith-centered, open to all</h2>
 <p>Practices and games will include prayer and an emphasis on virtue and sportsmanship. Families of all faiths are welcome.</p>
 <h2>Who we serve</h2>
