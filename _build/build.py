@@ -274,7 +274,7 @@ home_extra = f'''
       <div class="sec-head center reveal">
         <span class="eyebrow" style="justify-content:center">Serving the East Valley</span>
         <h2 class="display">Close to <span class="grad">home</span></h2>
-        <p>Saturday-morning youth soccer for families across Arizona’s East Valley.</p>
+        <p>Spring 2027 soccer runs April 3–May 15 at McQueen Park, with games on Saturdays from 8:00 a.m. to 11:30 a.m. The season includes six game weeks and one weather makeup Saturday. <a href="@/sports/soccer/">See soccer and registration details</a>.</p>
       </div>
       <div class="city-strip reveal"><a class="chip" href="@/service-area/">Areas We Serve →</a></div>
     </div>
@@ -448,7 +448,7 @@ sa += f"""
         <div>
           <span class="eyebrow">Where we play</span>
           <h2 class="display h2">East Valley <span class="grad">home field</span></h2>
-          <p class="lead">Spring 2027 <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> for ages 3–8 will be played on Saturday mornings at fields in the East Valley (location to be announced). Families in <a href="@/service-area/gilbert/" style="color:var(--gold);font-weight:700">Gilbert</a>, <a href="@/service-area/mesa/" style="color:var(--gold);font-weight:700">Mesa</a>, <a href="@/service-area/chandler/" style="color:var(--gold);font-weight:700">Chandler</a>, <a href="@/service-area/queen-creek/" style="color:var(--gold);font-weight:700">Queen Creek</a> and <a href="@/service-area/tempe/" style="color:var(--gold);font-weight:700">Tempe</a> are just minutes away.</p>
+          <p class="lead">Spring 2027 <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> for ages 3–8 will be played at McQueen Park on Saturdays from 8:00 a.m. to 11:30 a.m., April 3–May 15, 2027. Families in <a href="@/service-area/gilbert/" style="color:var(--gold);font-weight:700">Gilbert</a>, <a href="@/service-area/mesa/" style="color:var(--gold);font-weight:700">Mesa</a>, <a href="@/service-area/chandler/" style="color:var(--gold);font-weight:700">Chandler</a>, <a href="@/service-area/queen-creek/" style="color:var(--gold);font-weight:700">Queen Creek</a> and <a href="@/service-area/tempe/" style="color:var(--gold);font-weight:700">Tempe</a> are just minutes away.</p>
         </div>
         <div class="panel">
           <p style="color:var(--muted)">Live elsewhere in Maricopa County? You're welcome to join us now, and as we grow into <a href="@/sports/" style="color:var(--gold);font-weight:700">baseball, basketball, and flag football</a> we hope to bring programs closer to every part of the Valley. <a class="interest" href="{FORM}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Join the interest list</a> and tell us where you are.</p>
@@ -507,7 +507,7 @@ for ci, c in enumerate(CITIES):
       <div class="sec-head reveal"><span class="eyebrow">{esc(name)} family FAQ</span><h2 class="display" style="font-size:clamp(2rem,4.5vw,3.2rem)">Questions from <span class="grad">{esc(name)}</span> parents</h2></div>
       <div class="qa reveal">
         <h3>Where will {esc(name)} kids play?</h3>
-        <p>Our first season is played on Saturday mornings at fields in the East Valley (exact location to be announced). For {esc(name)} families, that's {where}.</p>
+        <p>Spring 2027 games are at McQueen Park on Saturdays from 8:00 a.m. to 11:30 a.m., April 3–May 15. For {esc(name)} families, that's {where}. <a href="@/sports/soccer/">See season and registration details</a>.</p>
         <h3>Can {esc(name)} families use Arizona ESA funds?</h3>
         <p>Yes. Verso Alto Youth Sports is an approved Arizona ESA vendor. Choose ESA at registration and you'll receive an invoice for ClassWallet. <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Here's how it works.</a></p>
         <h3>Do we need to belong to a particular church to join?</h3>
