@@ -92,13 +92,15 @@ dict(slug="using-arizona-esa-funds-for-youth-sports", date="2026-08-04", tag="Fa
 title="How to Use Arizona ESA Funds for Youth Sports",
 desc="Verso Alto Youth Sports is an approved Arizona ESA vendor. Learn how Empowerment Scholarship Account families can pay for youth soccer registration.",
 body="""
-<p>Many Arizona families use the <strong>Empowerment Scholarship Account (ESA)</strong> program to support their children's education. Good news: Verso Alto Youth Sports is an <strong>approved Arizona ESA vendor</strong>, which means eligible families can use ESA funds toward our programs.</p>
-<h2>How it works with Verso Alto</h2>
-<ol>
-<li><strong>Register</strong> for a program and choose <em>ESA</em> as your payment method.</li>
-<li>You'll receive an <strong>invoice</strong> with instructions.</li>
-<li>Use the invoice to pay or seek reimbursement through <strong>ClassWallet</strong>, the platform used by the Arizona ESA program.</li>
-</ol>
+<p><strong>Verso Alto Youth Sports accepts Arizona Empowerment Scholarship Account (ESA) funds through ClassWallet for eligible youth soccer registrations.</strong> We are an approved Arizona ESA vendor.</p>
+<h2>Which Spring 2027 soccer divisions accept ESA?</h2>
+<p>Eligible players in the Ages 5–6 and Ages 7–8 divisions can use ESA funds. The Ages 3–4 division requires a separate payment method. If you register siblings, select the eligible children who will use ESA during registration.</p>
+<h2>How to pay through ClassWallet</h2>
+<p>Choose ESA during <a href="@/sports/soccer/">soccer registration</a> and select the eligible players who will use it.</p>
+<ul>
+<li><strong>Direct Pay:</strong> Choose to pay Verso Alto through ClassWallet. Use the invoice and instructions we email you to submit your payment request.</li>
+<li><strong>Reimbursement:</strong> Pay by card or ACH during registration. After payment clears, we email your invoice and instructions for submitting a reimbursement request in ClassWallet.</li>
+</ul>
 <p>That's it! Our team is happy to help if you have questions along the way — just <a href="@/contact/">reach out</a>.</p>
 <h2>A few tips</h2>
 <ul>
