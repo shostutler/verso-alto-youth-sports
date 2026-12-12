@@ -24,11 +24,12 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,backdrop-filter .4s,padding .4s,box-shadow .4s;padding:22px 0}
 header.scrolled{background:rgba(5,13,34,.78);backdrop-filter:blur(14px) saturate(1.4);padding:12px 0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.brand{display:flex;align-items:center;gap:.75rem}
-.brand svg{height:54px;width:auto;aspect-ratio:4450/1085;transition:transform .5s var(--ease)}
-.brand:hover svg{transform:scale(1.04)}
-@media (max-width:600px){.brand svg{height:40px}}
-.fbrand svg{height:150px;aspect-ratio:1660/1640}
+.brand{display:block;width:fit-content;max-width:100%}
+.brand img{width:100%;height:auto}
+.header-brand{width:206px;flex-shrink:0}
+.footer-brand{width:210px}
+.about-brand{width:min(210px,100%);height:auto;margin:0 auto 1.25rem;border-radius:12px}
+@media (max-width:600px){.header-brand{width:174px}}
 .tabs{display:flex;gap:.25rem;position:relative;padding:6px;border-radius:999px;background:rgba(5,13,34,.35);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
 .tabs > a,.tabs .dd > a{position:relative;z-index:1;display:block;padding:.55rem 1.05rem;border-radius:999px;font-weight:600;font-size:.92rem;color:#dbe3f5;transition:color .3s}
 .tabs a:hover{color:#fff}
@@ -430,14 +431,6 @@ a.city{display:block}
 .qa h3:first-child{margin-top:0}
 .qa p{color:#d4dcf0}
 @media (max-width:520px){.facts-list li{grid-template-columns:1fr;gap:.2rem}}
-
-/* text wordmark (logo removed until final logo is chosen) */
-.wordmark span{display:block;line-height:1}
-.wordmark b{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.06em;color:var(--cream)}
-.wordmark small{display:block;font-family:Inter,sans-serif;font-weight:300;font-size:.86rem;letter-spacing:.28em;color:var(--gold);margin-top:4px}
-.wordmark:hover b{color:#fff}
-.fword b{font-size:1.6rem}.fword small{font-size:.95rem}
-@media (max-width:600px){.wordmark b{font-size:1.15rem}.wordmark small{font-size:.74rem}}
 
 /* ---------- Scheme #39: Golden Dawn — navy & silver with a golden morning sky and silver buttons ---------- */
 .btn-dark.interest{background:linear-gradient(135deg,var(--gold),var(--sun));color:var(--ink);box-shadow:0 14px 40px rgba(10,26,54,.35)}
