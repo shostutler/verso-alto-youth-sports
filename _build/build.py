@@ -275,7 +275,7 @@ INTEREST_BTN = lambda cls='btn btn-gold', label='Join the Interest List': f'<a c
 # HOME
 home = sec('home').replace('<div class="sports-grid" data-sportcards></div>', f'<div class="sports-grid">{sport_cards()}</div>')
 home = home.replace('<p>A Christ-centered youth sports program built to help foster growth in faith, build community, and strive for greatness.</p>',
- '<p>A Christ-centered youth sports program built to help foster growth in faith, build community, and strive for greatness — right here in Arizona\'s East Valley.</p>', 1)
+ '<p>Rooted in Catholic tradition and guided by Christian values, our East Valley youth sports league welcomes families of all faiths and backgrounds.</p>', 1)
 
 latest = ''.join(post_card(a, i) for i, a in enumerate(ARTICLES[:3]))
 home_extra = f'''
@@ -298,7 +298,7 @@ home_extra = f'''
 '''
 home = home.replace('  <section class="quote">', home_extra + '  <section class="quote">', 1)
 page('/', 'Verso Alto Youth Sports | Faith-Based Youth Soccer & Sports in Gilbert, Mesa & the East Valley AZ',
-     'Verso Alto Youth Sports is a Christ-centered, nonprofit youth sports league in Arizona\'s East Valley. Co-ed soccer for ages 3–8 in Spring 2027 for Gilbert, Mesa, Chandler & Queen Creek families. ESA accepted.',
+     'Verso Alto Youth Sports brings Catholic tradition and Christian values to youth soccer in Gilbert, AZ. Ages 3–8. East Valley families of all faiths welcome.',
      home, 'home', home=True)
 
 # SPORTS
@@ -307,11 +307,13 @@ sp = sp.replace('<span class="eyebrow">Sports</span>', '<nav class="crumbs"><a h
 page('/sports/', 'Youth Sports Programs in the East Valley, AZ', 'Explore Verso Alto Youth Sports programs: co-ed youth soccer in Spring 2027 plus baseball, basketball and flag football coming soon for East Valley, Arizona families.', sp, 'sports')
 
 for key, title, desc in [
- ('soccer', 'Youth Soccer for Ages 3–8 in Gilbert, Mesa & the East Valley', 'Co-ed recreational youth soccer for ages 3–8. Six-week Spring 2027 season on Saturday mornings in Arizona\'s East Valley. No tryouts, ESA accepted.'),
+ ('soccer', 'Youth Soccer for Ages 3–8 in Gilbert, AZ | Christian Values', 'Explore youth soccer rooted in Catholic tradition and Christian values at McQueen Park in Gilbert. Ages 3–8, including preschoolers. No tryouts. ESA accepted.'),
  ('baseball', 'Youth Baseball (Coming Soon) — East Valley, AZ', 'Youth baseball is coming to Verso Alto Youth Sports in Arizona\'s East Valley. Faith-centered, affordable, and fun. Join the interest list.'),
  ('basketball', 'Youth Basketball (Coming Soon) — East Valley, AZ', 'Youth basketball is coming to Verso Alto Youth Sports in Arizona\'s East Valley. Faith-centered, affordable, and fun. Join the interest list.'),
  ('football', 'Youth Flag Football (Coming Soon) — East Valley, AZ', 'Non-contact youth flag football is coming to Verso Alto Youth Sports in Arizona\'s East Valley. Faith-centered, affordable, and fun. Join the interest list.')]:
     b = sec(key)
+    if key == 'soccer':
+        b = b.replace('Kids build real soccer skills while they grow in faith and character.', 'Our Catholic tradition and Christian values shape how we play. Coaches teach kids to encourage teammates, respect opponents and welcome newcomers. Our 3–4 division introduces preschoolers to soccer with short, four-on-four games.')
     b = re.sub(r'<a href="@/sports/" class="back">← All sports</a><br/>', f'<nav class="crumbs"><a href="@/">Home</a><span class="sep">/</span><a href="@/sports/">Sports</a><span class="sep">/</span><span>{next(x['name'] for x in SPORTS if x['key'] == key)}</span></nav>', b)
     related = [a for a in ARTICLES if key in a['body'] or (key == 'soccer' and a['tag'] == 'Soccer')][:3]
     if key != 'soccer': related = [a for a in ARTICLES if a['slug'] in ('benefits-of-multi-sport-kids', 'why-we-dont-hold-tryouts', 'building-character-through-youth-sports')]
