@@ -148,6 +148,7 @@ def nav(section, current):
     return desktop, mobile
 
 WORDMARK = '<img src="@/assets/branding/verso-alto-wordmark.png?v=transparent-logo" width="752" height="159" alt="" />'
+HEADER_WORDMARK = '<img src="@/assets/branding/verso-alto-header.png" width="752" height="159" alt="" />'
 SOCIAL_IMAGE = '/assets/branding/verso-alto-social.png?v=navy-on-white'
 
 def footer():
@@ -241,7 +242,7 @@ def render(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
 {rd('favicon.html').strip()}
-<link rel="stylesheet" href="@/assets/site.css?v=transparent-logo" />
+<link rel="stylesheet" href="@/assets/site.css?v=sharp-header" />
 {ld_html}
 </head>
 <body>
@@ -252,7 +253,7 @@ def render(p):
 <div class="toast" id="toast" role="status"></div>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{WORDMARK}</a>
+    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -688,7 +689,7 @@ def build_single(out_dir):
 <div class="toast" id="toast" role="status"></div>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{WORDMARK}</a>
+    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -734,7 +735,7 @@ else:
   open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
 branding = os.path.join(OUT, 'assets', 'branding')
 os.makedirs(branding, exist_ok=True)
-for filename in ('verso-alto-wordmark.png', 'verso-alto-stacked.webp', 'verso-alto-icon.png', 'verso-alto-social.png'):
+for filename in ('verso-alto-wordmark.png', 'verso-alto-header.png', 'verso-alto-stacked.webp', 'verso-alto-icon.png', 'verso-alto-social.png'):
     shutil.copyfile(os.path.join(SRC, filename), os.path.join(branding, filename))
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /_build/\n' + ('' if SINGLE else f'Sitemap: {SITE}/sitemap.xml\n'))
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
