@@ -147,7 +147,7 @@ def nav(section, current):
 </nav>'''
     return desktop, mobile
 
-WORDMARK = '<img src="@/assets/branding/verso-alto-wordmark.png?v=navy-on-white" width="752" height="159" alt="" />'
+WORDMARK = '<img src="@/assets/branding/verso-alto-wordmark.png?v=transparent-logo" width="752" height="159" alt="" />'
 SOCIAL_IMAGE = '/assets/branding/verso-alto-social.png?v=navy-on-white'
 
 def footer():
@@ -241,7 +241,7 @@ def render(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
 {rd('favicon.html').strip()}
-<link rel="stylesheet" href="@/assets/site.css?v=navy-on-white" />
+<link rel="stylesheet" href="@/assets/site.css?v=transparent-logo" />
 {ld_html}
 </head>
 <body>
