@@ -242,7 +242,7 @@ def render(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
 {rd('favicon.html').strip()}
-<link rel="stylesheet" href="@/assets/site.css?v=sharp-header" />
+<link rel="stylesheet" href="@/assets/site.css?v=scrolled-logo" />
 {ld_html}
 </head>
 <body>

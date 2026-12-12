@@ -28,6 +28,7 @@ header.scrolled{background:rgba(5,13,34,.78);backdrop-filter:blur(14px) saturate
 .brand img{width:100%;height:auto}
 .footer-brand img{filter:drop-shadow(0 0 .65px rgba(244,247,255,.9)) drop-shadow(0 0 .3px rgba(244,247,255,.65))}
 .header-brand{width:224px;flex-shrink:0}
+header.scrolled .header-brand img{filter:brightness(0) invert(.96)}
 .footer-brand{width:210px}
 .about-brand{width:min(210px,100%);height:auto;margin:0 auto 1.25rem;border-radius:12px}
 @media (max-width:600px){.header-brand{width:192px}}
