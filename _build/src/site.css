@@ -439,3 +439,15 @@ a.city{display:block}
 .cta-mini{background:linear-gradient(135deg,var(--gold),var(--sun));color:var(--ink)}
 .cta-band{background:linear-gradient(120deg,var(--navy2),var(--deep));color:var(--cream);border:1px solid rgba(255,255,255,.08)}
 .cloud{background:rgba(255,255,255,.85)}
+
+/* Soccer rules */
+.soccer-rules{padding-top:0}
+.soccer-rules h2{scroll-margin-top:100px}
+.soccer-rules a,.soccer-rules-jump,.soccer-rules-jump a{text-decoration:underline;text-underline-offset:.2em}
+.soccer-rules a{color:var(--gold)}
+.rules-table{overflow-x:auto;border:1px solid rgba(255,255,255,.15);border-radius:12px;margin-bottom:1rem}
+.rules-table table{width:100%;min-width:30rem;border-collapse:collapse;text-align:left}
+.rules-table caption{text-align:left;padding:.8rem 1rem;color:var(--muted)}
+.rules-table th,.rules-table td{padding:.7rem .8rem;border-top:1px solid rgba(255,255,255,.12)}
+.rules-table thead{background:var(--navy2)}
+.rules-table tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
