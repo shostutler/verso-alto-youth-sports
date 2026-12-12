@@ -25,7 +25,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,bac
 header.scrolled{background:rgba(5,13,34,.78);backdrop-filter:blur(14px) saturate(1.4);padding:12px 0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:block;width:fit-content;max-width:100%}
-.brand img{width:100%;height:auto;border-radius:6px}
+.brand img{width:100%;height:auto;filter:drop-shadow(0 0 .65px rgba(244,247,255,.9)) drop-shadow(0 0 .3px rgba(244,247,255,.65))}
 .header-brand{width:206px;flex-shrink:0}
 .footer-brand{width:210px}
 .about-brand{width:min(210px,100%);height:auto;margin:0 auto 1.25rem;border-radius:12px}
