@@ -44,7 +44,7 @@ def rel(frm, to):
     m = re.match(r'([^?#]*)(.*)', to); path, tail = m.group(1), m.group(2)
     r = os.path.relpath(path or '/', frm)
     r = './' if r == '.' else r + '/'
-    if path.endswith('.xml') or path.endswith('.txt') or path.endswith('.css') or path.endswith('.js'):
+    if path.startswith('/assets/') or path.endswith(('.xml', '.txt', '.css', '.js')):
         r = r.rstrip('/')
     return r + tail
 
@@ -147,13 +147,16 @@ def nav(section, current):
 </nav>'''
     return desktop, mobile
 
+WORDMARK = '<img src="@/assets/branding/verso-alto-wordmark.png" width="752" height="159" alt="" />'
+SOCIAL_IMAGE = '/assets/branding/verso-alto-social.png'
+
 def footer():
     return f'''<footer>
   <svg class="fmtn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#12264a" d="M0 120V70l160-50 140 40 180-60 160 70 200-60 160 50 180-40 260 60v40z"/></svg>
   <div class="fbody">
     <div class="wrap fgrid">
       <div>
-        <a href="@/" class="brand wordmark fword" aria-label="Verso Alto Youth Sports — home"><span><b>VERSO ALTO</b><small>YOUTH SPORTS</small></span></a>
+        <a href="@/" class="brand footer-brand" aria-label="Verso Alto Youth Sports home">{WORDMARK}</a>
         <p style="color:var(--muted);margin-top:1.2rem;max-width:360px">A Christ-centered, nonprofit youth sports league serving families in Gilbert, Mesa, Chandler, Queen Creek and across Arizona's East Valley. Faith · Community · Sports. To the Heights!</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
@@ -169,7 +172,8 @@ def footer():
 
 ORG_LD = {
  "@context": "https://schema.org", "@type": "SportsOrganization", "name": "Verso Alto Youth Sports, Inc.",
- "alternateName": "Verso Alto Youth Sports", "url": SITE + "/", "email": "info@versoaltoyouthsports.com",
+ "alternateName": "Verso Alto Youth Sports", "url": SITE + "/",
+ "logo": SITE + "/assets/branding/verso-alto-icon.png", "email": "info@versoaltoyouthsports.com",
  "telephone": "+1-480-493-0639", "sport": ["Soccer", "Baseball", "Basketball", "Flag Football"],
  "description": "Christ-centered, nonprofit youth sports league for kids in Arizona's East Valley — Gilbert, Mesa, Chandler, Queen Creek and beyond.",
  "address": {"@type": "PostalAddress", "addressLocality": "Gilbert", "addressRegion": "AZ", "addressCountry": "US"},
@@ -224,7 +228,12 @@ def render(p):
 <meta property="og:title" content="{esc(full_title)}" />
 <meta property="og:description" content="{esc(p['desc'])}" />
 <meta property="og:url" content="{SITE}{path}" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="{SITE}{SOCIAL_IMAGE}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Verso Alto Youth Sports logo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{SITE}{SOCIAL_IMAGE}" />
 <meta name="geo.region" content="US-AZ" /><meta name="geo.placename" content="Gilbert, Arizona" />
 <meta name="theme-color" content="#0a1a36" />
 {redirect}
@@ -243,7 +252,7 @@ def render(p):
 <div class="toast" id="toast" role="status"></div>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="@/" class="brand wordmark" aria-label="Verso Alto Youth Sports — home"><span><b>VERSO ALTO</b><small>YOUTH SPORTS</small></span></a>
+    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -590,7 +599,7 @@ def resolve_single(h):
     def fix(m):
         attr, target = m.group(1), m.group(2)
         if target.startswith('/assets/'):
-            return m.group(0)
+            return f'{attr}=".{target}"'
         mm = re.match(r'([^?#]*)(\?[^#]*)?(#.*)?', target)
         r = route_of(mm.group(1)); q = mm.group(2) or ''; frag = (mm.group(3) or '')[1:]
         return f'{attr}="#{r}{"/" + frag if frag else ""}{q}"'
@@ -655,9 +664,9 @@ def build_single(out_dir):
 <title>{esc(home['title'])}</title>
 <meta name="description" content="{esc(home['desc'])}" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta property="og:image" content="{PREVIEW_URL}/og-image.png" />
+<meta property="og:image" content="{PREVIEW_URL}{SOCIAL_IMAGE}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="{PREVIEW_URL}/og-image.png" />
+<meta name="twitter:image" content="{PREVIEW_URL}{SOCIAL_IMAGE}" />
 <meta property="og:type" content="website" /><meta property="og:site_name" content="Verso Alto Youth Sports" />
 <meta property="og:title" content="{esc(home['title'])}" /><meta property="og:description" content="{esc(home['desc'])}" />
 <meta name="geo.region" content="US-AZ" /><meta name="geo.placename" content="Gilbert, Arizona" />
@@ -679,7 +688,7 @@ def build_single(out_dir):
 <div class="toast" id="toast" role="status"></div>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="@/" class="brand wordmark" aria-label="Verso Alto Youth Sports — home"><span><b>VERSO ALTO</b><small>YOUTH SPORTS</small></span></a>
+    <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -723,6 +732,10 @@ else:
   sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
       f'  <url><loc>{SITE}{p["path"]}</loc><lastmod>{next((a["date"] for a in ARTICLES if p["path"] == "/blog/"+a["slug"]+"/"), today)}</lastmod></url>\n' for p in PAGES) + '</urlset>\n'
   open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
+branding = os.path.join(OUT, 'assets', 'branding')
+os.makedirs(branding, exist_ok=True)
+for filename in ('verso-alto-wordmark.png', 'verso-alto-stacked.webp', 'verso-alto-icon.png', 'verso-alto-social.png'):
+    shutil.copyfile(os.path.join(SRC, filename), os.path.join(branding, filename))
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /_build/\n' + ('' if SINGLE else f'Sitemap: {SITE}/sitemap.xml\n'))
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 if os.path.exists(os.path.join(SRC, 'og-image.png')): shutil.copy(os.path.join(SRC, 'og-image.png'), os.path.join(OUT, 'og-image.png'))
