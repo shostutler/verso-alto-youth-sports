@@ -742,6 +742,14 @@ else:
   sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
       f'  <url><loc>{SITE}{p["path"]}</loc><lastmod>{next((a["date"] for a in ARTICLES if p["path"] == "/blog/"+a["slug"]+"/"), today)}</lastmod></url>\n' for p in PAGES) + '</urlset>\n'
   open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
+  # Retired Google Sites address. Keep it out of the sitemap.
+  legacy = os.path.join(OUT, 'home')
+  os.makedirs(legacy, exist_ok=True)
+  with open(os.path.join(legacy, 'index.html'), 'w', encoding='utf-8') as f:
+      f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={SITE}/">
+<link rel="canonical" href="{SITE}/"><title>Verso Alto Youth Sports</title></head>
+<body><a href="{SITE}/">Continue to Verso Alto Youth Sports</a></body></html>''')
 branding = os.path.join(OUT, 'assets', 'branding')
 os.makedirs(branding, exist_ok=True)
 for filename in ('verso-alto-wordmark.png', 'verso-alto-header.png', 'verso-alto-stacked.webp', 'verso-alto-icon.png', 'verso-alto-social.png'):
