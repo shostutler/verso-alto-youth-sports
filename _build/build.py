@@ -268,6 +268,65 @@ def render(p):
 <script src="@/assets/site.js"></script>
 </body>
 </html>'''
+    if p['home']:
+        doc = doc.replace('</head>', '''<style>
+#heroContent .badge:has(.soccer-clock){flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:1.2rem;padding:.6rem .9rem;gap:.45rem .65rem;white-space:normal;background:rgba(10,26,54,.86)}
+.soccer-clock{display:flex;justify-content:center;flex-basis:100%;font:700 clamp(18px,4vw,23px)/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:white;letter-spacing:0;text-align:center}
+.soccer-clock span{min-width:0;width:clamp(51px,15vw,77px)}
+.soccer-clock span+span{border-left:1px solid #ffffff40}
+.soccer-clock small{display:block;margin-top:4px;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#d9e4f4}
+#heroContent .badge a{color:white;text-decoration:underline;text-underline-offset:3px}
+</style></head>''', 1)
+        doc = doc.replace('</body>', '''<script>
+(() => {
+  const badge = document.querySelector('#heroContent .badge');
+  if (!badge) return;
+  const start = Date.parse('2027-01-01T00:00:00-07:00');
+  const end = Date.parse('2027-03-02T00:00:00-07:00');
+  const url = 'https://forms.fillout.com/t/osyju2Cwhzus';
+  const clock = document.createElement('div');
+  clock.className = 'soccer-clock';
+  clock.setAttribute('role','timer');
+  clock.setAttribute('aria-label','Time until soccer registration opens in Arizona');
+  const digits = ['Days','Hours','Minutes','Seconds'].map(label => {
+    const cell = document.createElement('span');
+    const number = document.createTextNode('');
+    const unit = document.createElement('small');
+    unit.textContent = label;
+    cell.append(number,unit);
+    clock.append(cell);
+    return number;
+  });
+  function tick() {
+    const now = Date.now();
+    if (now >= start) {
+      if (now >= end) {
+        badge.innerHTML = '<em>SPRING SOCCER</em> <strong>Registration closed</strong>';
+        return;
+      }
+      badge.innerHTML = '<em>SPRING SOCCER</em> <a href="' + url + '">Register now →</a>';
+      const button = document.querySelector('#heroContent a.interest');
+      if (button) {
+        const original = button.cloneNode(true);
+        button.href = url;
+        button.textContent = 'Register for Soccer →';
+        const checkClose = setInterval(() => {
+          if (Date.now() >= end) { clearInterval(checkClose); button.replaceWith(original); tick(); }
+        }, 60000);
+      }
+      return;
+    }
+    if (!clock.isConnected) badge.append(clock);
+    const s = Math.ceil((start-now)/1000);
+    [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i) => {
+      const value = String(v).padStart(2,'0');
+      if (digits[i].data !== value) digits[i].data = value;
+    });
+    setTimeout(tick,1000-now%1000);
+  }
+  tick();
+})();
+</script></body>''', 1)
     return resolve(doc, path)
 
 # ---------------------------------------------------------------- pages
