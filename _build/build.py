@@ -304,7 +304,7 @@ def render(p):
         badge.innerHTML = '<em>SPRING SOCCER</em> <strong>Registration closed</strong>';
         return;
       }
-      badge.innerHTML = '<em>SPRING SOCCER</em> <a href="' + url + '">Register now →</a>';
+      badge.innerHTML = '<em>SPRING SOCCER</em> <a href="https://forms.fillout.com/t/osyju2Cwhzus">Register now →</a>';
       const button = document.querySelector('#heroContent a.interest');
       if (button) {
         const original = button.cloneNode(true);
