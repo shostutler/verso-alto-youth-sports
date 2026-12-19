@@ -97,7 +97,7 @@ if(fs){
     $$('.faq').forEach(f=>{const hit=!v||(f.dataset.q+' '+f.dataset.a).toLowerCase().includes(v);
       f.style.display=hit?'':'none'; if(hit)shown++;
       const hl=t=>v?h(t).replace(new RegExp('('+esc(h(v))+')','ig'),'<mark>$1</mark>'):h(t);
-      $('button span',f).innerHTML=hl(f.dataset.q); $('.ans p',f).innerHTML=hl(f.dataset.a);
+      // Preserve original question and answer DOM (including links) while filtering.
       f.classList.toggle('open',!!v&&hit&&shown===1)});
     $('#noRes').style.display=shown?'none':'block';
   });
@@ -140,3 +140,4 @@ function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show
 /* ---------- inner-page mountain edge ---------- */
 $$('.phero').forEach(ph=>ph.insertAdjacentHTML('beforeend','<svg class="pmtn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" opacity=".07" d="M0 120V60l180-50 160 50 200-55 180 60 220-50 180 45 160-35 160 40v115z"/><path fill="#0a1a36" d="M0 120V85l140-35 170 40 190-45 160 45 210-40 170 35 200-30 200 40v65z"/></svg>'));
 }
+

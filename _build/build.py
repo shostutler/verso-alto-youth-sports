@@ -143,7 +143,7 @@ def nav(section, current):
   {mg('faq','FAQ',[('/faq/','FAQ'),('/policies/','Policies &amp; Forms'),('/policies/privacy/','Privacy Policy'),('/policies/refund/','Refund Policy')])}
   {mg('support','Support',[('/support/','Ways to give'),('/support/#give-once','One-time gift'),('/support/#monthly','Monthly giving'),('/support/#sponsors','Sponsors')])}
   {mi('contact','Contact')}
-  <a class="mm-cta interest" href="{FORM}" target="_blank" rel="noopener">Join the Interest List →</a>
+  <a class="mm-cta interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Join the Interest List →</a>
 </nav>'''
     return desktop, mobile
 
@@ -162,7 +162,7 @@ def footer():
         <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;color:white"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700" href="https://www.instagram.com/verso_alto_youth_sports/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700" href="https://www.facebook.com/profile.php?id=61597165126596" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
       </div>
       <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
-      <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/flag-football/">Flag Football (coming soon)</a></li><li><a class="interest" href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
+      <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/flag-football/">Flag Football (coming soon)</a></li><li><a class="interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
       <div><h4>Serving</h4><ul><li><a href="@/service-area/">Areas We Serve</a></li></ul></div>
       <div><h4>Families</h4><ul><li><a href="@/policies/">Policies &amp; Forms</a></li><li><a href="@/policies/privacy/">Privacy Policy</a></li><li><a href="@/policies/refund/">Refund Policy</a></li><li><a href="mailto:info@versoaltoyouthsports.com">Email us</a></li><li><a href="tel:+14804930639">(480) 493-0639</a></li></ul></div>
     </div>
@@ -256,7 +256,7 @@ def render(p):
   <div class="wrap nav">
     <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
-    <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
+    <a class="cta-mini interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -305,15 +305,6 @@ def render(p):
         return;
       }
       badge.innerHTML = '<em>SPRING SOCCER</em> <a href="https://forms.fillout.com/t/osyju2Cwhzus">Register now →</a>';
-      const button = document.querySelector('#heroContent a.interest');
-      if (button) {
-        const original = button.cloneNode(true);
-        button.href = url;
-        button.textContent = 'Register for Soccer →';
-        const checkClose = setInterval(() => {
-          if (Date.now() >= end) { clearInterval(checkClose); button.replaceWith(original); tick(); }
-        }, 60000);
-      }
       return;
     }
     if (!clock.isConnected) badge.append(clock);
@@ -327,10 +318,54 @@ def render(p):
   tick();
 })();
 </script></body>''', 1)
+    doc = doc.replace('</body>', '''<script>
+/* Pure date logic plus browser adapter. Arizona is UTC-7 year round. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.VAYSRegistration=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  const start=Date.parse('2027-01-01T00:00:00-07:00');
+  const priceChange=Date.parse('2027-01-25T00:00:00-07:00');
+  const end=Date.parse('2027-03-02T00:00:00-07:00');
+  const url='https://forms.fillout.com/t/osyju2Cwhzus';
+  function state(now){return now<start?'prelaunch':now<end?'open':'closed'}
+  function price(now){return now<priceChange?100:120}
+  function apply(doc,now){
+    const current=state(now);
+    doc.querySelectorAll('[data-soccer-registration]').forEach(a=>{
+      if(!a.dataset.originalHref){a.dataset.originalHref=a.getAttribute('href');a.dataset.originalHtml=a.innerHTML;}
+      if(current==='open'){a.href=url;a.textContent='Register for Soccer →';}
+      else {a.href=a.dataset.originalHref;a.innerHTML=a.dataset.originalHtml;}
+    });
+    doc.querySelectorAll('[data-soccer-status]').forEach(el=>{
+      el.textContent=current==='prelaunch'?'Registration opens January 1, 2027':current==='open'?'Registration open • $'+price(now)+' per child':'Spring registration closed';
+    });
+    doc.querySelectorAll('[data-soccer-message]').forEach(el=>{
+      el.textContent=current==='prelaunch'?'Spring 2027 soccer registration opens January 1, 2027. Join the interest list for updates.':current==='open'?'Spring 2027 soccer registration is open through March 1.':'Spring 2027 soccer registration has closed. Join the interest list for future updates.';
+    });
+  }
+  return {state,price,apply,start,end,priceChange,url};
+});
+
+(function(){
+  let last='';
+  function tick(){
+    const now=Date.now(), api=VAYSRegistration, key=api.state(now)+':'+api.price(now);
+    if(key!==last){ api.apply(document,now); last=key; }
+    // Preserve the existing countdown layout; after opening, update its badge on close even in a long-lived browser tab.
+    const badge=document.querySelector('#heroContent .badge');
+    if(badge&&api.state(now)==='open'&&!badge.textContent.includes('Register now')) badge.innerHTML='<em>SPRING SOCCER</em> <a href="https://forms.fillout.com/t/osyju2Cwhzus">Register now →</a>';
+    if(badge&&api.state(now)==='closed'&&!badge.textContent.includes('Registration closed')) badge.innerHTML='<em>SPRING SOCCER</em> <strong>Registration closed</strong>';
+  }
+  tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('pageshow',tick);
+})();
+
+</script></body>''', 1)
     return resolve(doc, path)
 
 # ---------------------------------------------------------------- pages
-INTEREST_BTN = lambda cls='btn btn-gold', label='Join the Interest List': f'<a class="{cls} interest" href="{FORM}" target="_blank" rel="noopener">{label} {ARROW}</a>'
+INTEREST_BTN = lambda cls='btn btn-gold', label='Join the Interest List': f'<a class="{cls} interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">{label} {ARROW}</a>'
 
 # HOME
 home = sec('home').replace('<div class="sports-grid" data-sportcards></div>', f'<div class="sports-grid">{sport_cards()}</div>')
@@ -643,7 +678,7 @@ for a in ARTICLES:
     <div class="wrap">
       <article class="prose">{a['body']}</article>
       <div class="local-links reveal">Serving youth sports families in <a href="@/service-area/#gilbert">Gilbert</a>, <a href="@/service-area/#mesa">Mesa</a>, <a href="@/service-area/#chandler">Chandler</a>, <a href="@/service-area/#queen-creek">Queen Creek</a>, <a href="@/service-area/#tempe">Tempe</a> and <a href="@/service-area/">across Maricopa County</a>. Explore <a href="@/sports/soccer/">youth soccer</a>, read our <a href="@/faq/">FAQ</a>, or <a href="@/support/">support our mission</a>.</div>
-      <div class="post-cta reveal"><div><h3>Spring 2027 soccer</h3><p style="font-weight:600">Be the first to know when registration opens.</p></div>{INTEREST_BTN('btn')}</div>
+      <div class="post-cta reveal"><div><h3>Spring 2027 soccer</h3><p style="font-weight:600" data-soccer-message>Be the first to know when registration opens.</p></div>{INTEREST_BTN('btn')}</div>
       <div style="max-width:760px;margin:2rem auto 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
         {f'<a class="back" style="margin:0" href="@/blog/{older["slug"]}/">← {esc(older["title"][:48])}{"…" if len(older["title"])>48 else ""}</a>' if older else '<span></span>'}
         {f'<a class="back" style="margin:0" href="@/blog/{newer["slug"]}/">{esc(newer["title"][:48])}{"…" if len(newer["title"])>48 else ""} →</a>' if newer else ''}
@@ -759,7 +794,7 @@ def build_single(out_dir):
   <div class="wrap nav">
     <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
-    <a class="cta-mini interest" href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
+    <a class="cta-mini interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -832,3 +867,4 @@ Static multi-page site. Every page lives in its own folder (e.g. `sports/soccer/
 Built from the `_build/` folder.\n\n- One-file mode (current, until the domain is connected): `python3 _build/build.py . --single` → everything in `index.html` with `#` links\n- Separate-pages mode (for the real domain): `python3 _build/build.py .` → clean URLs like `/sports/soccer/`\n\nRun it — edit sources there (pages, articles, cities, CSS, JS) and rebuild.
 ''')
 print(f'built {len(PAGES)} pages -> {OUT}' + (' (single index.html)' if SINGLE else ''))
+
