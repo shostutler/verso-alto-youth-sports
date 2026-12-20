@@ -451,3 +451,11 @@ a.city{display:block}
 .rules-table th,.rules-table td{padding:.7rem .8rem;border-top:1px solid rgba(255,255,255,.12)}
 .rules-table thead{background:var(--navy2)}
 .rules-table tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
+
+/* Longer News & Resources label and responsive article tables */
+.tabs > a,.tabs .dd > a{white-space:nowrap}
+@media (min-width:1121px) and (max-width:1270px){.tabs,.cta-mini{display:none}.burger{display:block}}
+.prose .rules-table{max-width:100%;overflow-x:auto}
+.prose .rules-table table{font-size:.95rem}
+.prose .rules-table th,.prose .rules-table td{vertical-align:top;color:#d4dcf0}
+.prose .rules-table th{color:#fff}

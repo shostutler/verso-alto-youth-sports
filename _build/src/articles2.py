@@ -1,218 +1,234 @@
-FORM = "https://docs.google.com/forms/d/1PZcpAY_OP1VVB4GeXCgl2Py-XU9SOIxdt931PGv9zgM/viewform"
-
-ARTICLES = [
-dict(slug="concussion-awareness-for-parents", date="2026-09-15", tag="Safety",
-title="Concussion Awareness for Youth Sports Parents",
-desc="Signs and symptoms of concussion in young children, what to do if you suspect a head injury, and how Verso Alto's return-to-play policy works.",
-body="""
-<p>Head injuries are uncommon in young recreational soccer, but every parent should know the basics. Here's a quick guide based on our <a href="@/policies/concussion/">Concussion Awareness &amp; Player Safety Policy</a>.</p>
-<h2>What is a concussion?</h2>
-<p>A concussion is a brain injury caused by a bump, blow, or jolt to the head or body. It can happen without a loss of consciousness, and symptoms don't always show up right away.</p>
-<h2>Signs to watch for</h2>
-<ul>
-<li>Headache or pressure in the head</li>
-<li>Dizziness or balance problems</li>
-<li>Confusion or trouble concentrating</li>
-<li>Nausea or vomiting</li>
-<li>Sensitivity to light or noise</li>
-<li>Unusual tiredness, irritability, or behavior changes</li>
-</ul>
-<p>Younger children may not be able to describe how they feel. Watch for unusual crying, loss of interest in play, or trouble walking.</p>
-<h2>"When in doubt, sit them out"</h2>
-<p>Under our policy, any player with a suspected concussion is removed from play immediately and does not return that day. Parents are notified, and a licensed healthcare professional should evaluate the child.</p>
-<h2>Returning to play</h2>
-<p>A player may return only after written medical clearance and any recommended recovery steps. Parent permission alone isn't enough — safety comes first.</p>
-<h2>Age-appropriate play</h2>
-<p>For youth soccer, deliberate heading is not taught or permitted for players age 10 and younger in our programs.</p>
-<p>Read the <a href="@/policies/concussion/">full policy</a>, review our <a href="@/policies/">other policies</a>, or <a href="@/contact/">contact us</a> with questions.</p>
-"""),
-
-dict(slug="healthy-game-day-snacks", date="2026-09-22", tag="Families",
-title="Healthy, Allergy-Aware Game Day Snacks for Arizona Soccer Families",
-desc="Easy, healthy, heat-friendly snack ideas for Saturday morning soccer in the East Valley — plus tips for being allergy-aware on the sideline.",
-body="""
-<p>Ah, the halftime snack — a cherished youth sports tradition. Here are some easy, healthy options that hold up well in Arizona weather.</p>
-<h2>Hydrating fruits</h2>
-<ul>
-<li>Orange slices (the classic!)</li>
-<li>Watermelon cubes</li>
-<li>Grapes (cut for little ones)</li>
-<li>Clementines</li>
-</ul>
-<h2>Easy energy</h2>
-<ul>
-<li>Bananas</li>
-<li>Whole-grain crackers</li>
-<li>Cheese sticks (kept in a cooler)</li>
-<li>Pretzels</li>
-</ul>
-<h2>Keep it cool</h2>
-<p>Pack snacks in a cooler with ice packs. Arizona sun can spoil food quickly, even in the morning.</p>
-<h2>Be allergy-aware</h2>
-<p>Many children have food allergies. Before bringing a team snack, check with your coach about any known allergies. Our <a href="@/policies/waiver/">participation agreement</a> asks families to share allergies at registration, and coaches will make reasonable efforts to communicate them.</p>
-<ul>
-<li>Avoid nuts unless the coach confirms it's okay.</li>
-<li>Choose individually packaged items when possible.</li>
-<li>Keep ingredient labels handy.</li>
-</ul>
-<h2>Water first</h2>
-<p>The best game-day drink is water. Read more in our <a href="@/blog/arizona-heat-safety-for-youth-sports/">hydration guide</a> and grab our <a href="@/blog/what-to-pack-for-saturday-soccer/">packing checklist</a>.</p>
-"""),
-
-dict(slug="sideline-etiquette-for-parents", date="2026-09-29", tag="Families",
-title="Sideline Etiquette: How Parents Can Cheer in a Way That Helps Every Child",
-desc="Positive sideline tips for youth sports parents in the East Valley: encourage effort, let coaches coach, and model sportsmanship.",
-body="""
-<p>Parents are a child's biggest fans — and our presence on the sideline matters more than we think. Here's how to be a great sports parent at Verso Alto.</p>
-<h2>Cheer for effort, not just goals</h2>
-<p>"Great hustle!" and "Nice pass!" mean a lot to young players. Celebrate effort, teamwork, and good sportsmanship — for both teams.</p>
-<h2>Let the coaches coach</h2>
-<p>Shouting instructions from the sideline can confuse kids. Trust our volunteer coaches and save feedback for a calm conversation after the game.</p>
-<h2>Respect officials and volunteers</h2>
-<p>Many of the adults on the field are volunteers giving their Saturday mornings. A simple "thank you" goes a long way.</p>
-<h2>Model good sportsmanship</h2>
-<p>Kids watch how adults react to wins, losses, and close calls. Our <a href="@/policies/waiver/">parent code of conduct</a> asks every family to encourage teamwork, respect, and positive behavior.</p>
-<h2>Ask the right question after the game</h2>
-<p>Instead of "Did you win?" try "Did you have fun?" or "What was your favorite part?" It keeps the focus on joy and growth.</p>
-<p>These habits reflect the virtues we teach on the field — read more in <a href="@/blog/building-character-through-youth-sports/">building character through sports</a> and <a href="@/blog/faith-at-home-after-the-game/">faith at home after the game</a>.</p>
-"""),
-
-dict(slug="why-we-dont-hold-tryouts", date="2026-10-06", tag="News",
-title="Why We Don't Hold Tryouts (and Why Every Child Plays)",
-desc="Verso Alto Youth Sports has no tryouts. Here's why an inclusive, every-child-plays model is best for young athletes in Gilbert, Mesa, and the East Valley.",
-body="""
-<p>At Verso Alto Youth Sports, <strong>there are no tryouts</strong>. Every child who registers gets on a team and gets real playing time. Here's why.</p>
-<h2>Kids develop at different speeds</h2>
-<p>A 5-year-old who seems shy today might be the most confident player on the field next season. Early tryouts can label kids before they've had a chance to grow.</p>
-<h2>Playing time builds skills</h2>
-<p>The only way to get better at soccer is to touch the ball. Small-sided games and equal playing time mean more touches for every child.</p>
-<h2>Belonging matters</h2>
-<p>Youth sports should be a place where every child feels welcome. Our faith calls us to include everyone — and that starts with putting every child on the field.</p>
-<h2>Fun keeps kids playing</h2>
-<p>Kids who enjoy sports are more likely to stay active for life. Removing the pressure of tryouts keeps the focus on fun.</p>
-<h2>Learn more</h2>
-<p>Compare our approach in <a href="@/blog/recreational-vs-club-soccer-phoenix/">rec vs. club soccer</a>, find the right division in <a href="@/blog/best-age-to-start-soccer/">what age to start soccer</a>, or check out our <a href="@/sports/soccer/">Spring 2027 soccer program</a>.</p>
-"""),
-
-dict(slug="benefits-of-multi-sport-kids", date="2026-10-13", tag="Sports",
-title="Soccer, Baseball, Basketball, Flag Football: The Benefits of Playing Multiple Sports",
-desc="Why playing multiple sports is great for young athletes — and how Verso Alto Youth Sports is growing into an all-sport league for Arizona families.",
-body="""
-<p>Verso Alto Youth Sports is starting with soccer — but we're an <strong>all-sport league</strong> at heart. Baseball, basketball, and flag football are all on the way. Here's why we believe in multi-sport kids.</p>
-<h2>Better overall athletes</h2>
-<p>Each sport develops different skills. Soccer builds footwork and endurance, <a href="@/sports/baseball/">baseball</a> builds hand-eye coordination, <a href="@/sports/basketball/">basketball</a> builds agility, and <a href="@/sports/football/">flag football</a> builds speed, agility, and teamwork.</p>
-<h2>Less burnout</h2>
-<p>Playing one sport year-round can lead to burnout. Variety keeps sports fresh and fun.</p>
-<h2>Fewer overuse injuries</h2>
-<p>Different sports use different muscles, giving growing bodies a break from repetitive motions.</p>
-<h2>More friendships</h2>
-<p>New seasons bring new teammates. Multi-sport kids build friendships across the community.</p>
-<h2>Finding their passion</h2>
-<p>Kids can't know which sport they love until they try a few. An all-sport league makes it easy to explore.</p>
-<h2>What's next for Verso Alto</h2>
-<p>We're launching <a href="@/sports/soccer/">co-ed soccer in Spring 2027</a>, with more sports to be announced. <a href="https://docs.google.com/forms/d/1PZcpAY_OP1VVB4GeXCgl2Py-XU9SOIxdt931PGv9zgM/viewform" target="_blank" rel="noopener">Join the interest list</a> to hear first, or browse <a href="@/sports/">all our sports</a>.</p>
-"""),
-
-dict(slug="why-coach-youth-sports", date="2026-10-20", tag="Community",
-title="Why You Should Consider Coaching Youth Sports in the East Valley",
-desc="No experience needed: why coaching youth sports with Verso Alto is one of the most rewarding ways to serve your Arizona community.",
-body="""
-<p>Many great youth coaches started out as parents who simply said, "I'll help." If you've ever thought about coaching, here's your sign.</p>
-<h2>You don't need to be an expert</h2>
-<p>For ages 3–8, coaching is mostly about enthusiasm, patience, and organization. We'll help with drills, practice plans, and support.</p>
-<h2>You'll make a lasting impact</h2>
-<p>A kind, encouraging coach can shape how a child sees sports — and themselves — for years.</p>
-<h2>Share your faith naturally</h2>
-<p>Opening practice with a short prayer and modeling good sportsmanship are simple ways to live your faith in front of kids.</p>
-<h2>Safety and training</h2>
-<p>Our <a href="@/policies/child-protection/">Child Protection &amp; Safe Environment Policy</a> outlines background screening, training, and the two-adult standard for every coach. We take safety seriously so families can trust our programs.</p>
-<h2>Get started</h2>
-<p>Interested in coaching our <a href="@/sports/soccer/">Spring 2027 soccer season</a>? <a href="@/contact/?topic=Coaching">Contact us</a> and let us know. You can also <a href="@/support/">support our mission</a> in other ways.</p>
-"""),
-
-dict(slug="faith-at-home-after-the-game", date="2026-10-27", tag="Faith",
-title="Faith at Home After the Game: Simple Ways to Keep the Lessons Going",
-desc="Easy ways families can connect youth sports to faith at home — prayers before games, gratitude, and conversations about virtue.",
-body="""
-<p>The lessons of the field don't have to end when the whistle blows. Here are simple ways to carry faith and virtue home after the game.</p>
-<h2>Pray before and after games</h2>
-<p>A short prayer in the car — thanking God for healthy bodies, friends, and the chance to play — sets the tone for the day.</p>
-<h2>Talk about a virtue each week</h2>
-<p>Ask your child where they saw patience, courage, or kindness during the game. Read more about the virtues we teach in <a href="@/blog/building-character-through-youth-sports/">building character through sports</a>.</p>
-<h2>Practice gratitude</h2>
-<p>Encourage kids to thank their coach, referee, and teammates. Gratitude is a habit that grows with practice.</p>
-<h2>Learn about the saints</h2>
-<p>St. Pier Giorgio Frassati, who inspired our name, loved sports, the outdoors, and his friends. Read about <a href="@/blog/what-verso-l-alto-means/">what "Verso l'Alto" means</a>.</p>
-<h2>Serve together</h2>
-<p>Bring a family friend to a game, help clean up the field, or support a family in need. Service is faith in action — and our <a href="@/support/">Support page</a> shares more ways to help.</p>
-"""),
-
-dict(slug="what-to-expect-first-season-ages-3-4", date="2026-11-03", tag="Soccer",
-title="What to Expect: Your Child's First Soccer Season (Ages 3–4)",
-desc="A parent's guide to the first youth soccer season for 3- and 4-year-olds in the East Valley: practices, games, and keeping it fun.",
-body="""
-<p>The first season is a big milestone! Here's what parents of our youngest players can expect.</p>
-<h2>Short, playful sessions</h2>
-<p>Little ones have short attention spans, so activities are quick, game-like, and full of movement — think "tag with a ball" and "red light, green light."</p>
-<h2>Lots of touches</h2>
-<p>Small groups mean every child gets plenty of time with the ball.</p>
-<h2>Parents nearby</h2>
-<p>Many 3-year-olds want mom or dad close by. That's completely okay — parents are welcome on the sideline, and sometimes a parent helper on the field.</p>
-<h2>Meltdowns happen</h2>
-<p>Some days your child will be all-in; other days they may want to sit in your lap. Both are normal. The goal is a positive first experience.</p>
-<h2>Celebrate small wins</h2>
-<p>A first kick, a first stop, a first high-five with a teammate — these are huge victories at this age.</p>
-<h2>Get ready</h2>
-<p>Check our <a href="@/blog/what-to-pack-for-saturday-soccer/">packing list</a> and <a href="@/blog/choosing-soccer-cleats-and-shin-guards/">gear guide</a>, and learn more about <a href="@/blog/best-age-to-start-soccer/">our age divisions</a>. Ready to sign up? Visit our <a href="@/sports/soccer/">soccer page</a>.</p>
-"""),
-
-dict(slug="choosing-soccer-cleats-and-shin-guards", date="2026-11-10", tag="Soccer",
-title="Choosing Soccer Cleats and Shin Guards for Young Kids",
-desc="A simple gear guide for East Valley soccer parents: how to choose cleats and shin guards for ages 3–8 without overspending.",
-body="""
-<p>You don't need expensive gear for youth soccer. Here's what actually matters for players ages 3–8.</p>
-<h2>Shin guards (required)</h2>
-<ul>
-<li>Choose a size based on your child's height — check the manufacturer's chart.</li>
-<li>Slip-in guards with ankle protection are easy for little ones.</li>
-<li>Guards should cover most of the shin, from just below the knee to above the ankle.</li>
-</ul>
-<h2>Cleats or athletic shoes</h2>
-<ul>
-<li>For the youngest players, comfortable athletic shoes work fine.</li>
-<li>If you buy cleats, choose <strong>molded rubber cleats</strong> designed for grass.</li>
-<li>Leave about a thumb's width of room at the toe.</li>
-<li>Velcro straps are great for kids who can't tie laces yet.</li>
-</ul>
-<h2>Socks</h2>
-<p>Tall soccer socks hold shin guards in place and protect skin from turf and sun.</p>
-<h2>Save money</h2>
-<p>Kids grow fast! Hand-me-downs, swaps with other families, and secondhand sports stores in the East Valley are great options.</p>
-<h2>Ready for game day?</h2>
-<p>Use our <a href="@/blog/what-to-pack-for-saturday-soccer/">game-day checklist</a> and learn about our <a href="@/sports/soccer/">Spring 2027 soccer program</a>.</p>
-"""),
-
-dict(slug="spring-2027-soccer-season-preview", date="2026-11-17", tag="News",
-title="Spring 2027 Soccer Season Preview: What East Valley Families Need to Know",
-desc="Everything we know so far about Verso Alto's first season: co-ed soccer for ages 3–8, Saturday mornings in the East Valley, ESA accepted, and how to join.",
-body="""
-<p>Our very first season is almost here! Here's a preview of <strong>Spring 2027 co-ed youth soccer</strong> with Verso Alto Youth Sports.</p>
-<h2>Who can play</h2>
-<p>Boys and girls ages 3–8, in three divisions: <strong>3–4, 5–6, and 7–8</strong>. No tryouts — every child plays.</p>
-<h2>When and where</h2>
-<p>Games run on Saturdays from April 3 through May 15, 2027, from 8:00 a.m. to 11:30 a.m. The season includes six game weeks and one extra Saturday for weather makeups. Games are at McQueen Park.</p>
-<h2>Cost and ESA</h2>
-<p>Spring 2027 soccer registration opens January 1, 2027. Early Bird pricing is $100 per child through January 24. Regular registration is $120 per child starting January 25. Registration closes March 1, 2027. We're an approved <a href="@/blog/using-arizona-esa-funds-for-youth-sports/">Arizona ESA vendor</a>.</p>
-<h2>Faith-centered, open to all</h2>
-<p>Practices and games will include prayer and an emphasis on virtue and sportsmanship. Families of all faiths are welcome.</p>
-<h2>Who we serve</h2>
-<p>Families from <a href="@/service-area/#gilbert">Gilbert</a>, <a href="@/service-area/#mesa">Mesa</a>, <a href="@/service-area/#chandler">Chandler</a>, <a href="@/service-area/#queen-creek">Queen Creek</a>, <a href="@/service-area/#tempe">Tempe</a>, and the rest of the <a href="@/service-area/">East Valley</a> are welcome.</p>
-<h2>How to get ready</h2>
-<ol>
-<li><a href="https://docs.google.com/forms/d/1PZcpAY_OP1VVB4GeXCgl2Py-XU9SOIxdt931PGv9zgM/viewform" target="_blank" rel="noopener">Join the interest list</a>.</li>
-<li>Read our <a href="@/faq/">FAQ</a> and <a href="@/policies/">policies</a>.</li>
-<li>Gear up with our <a href="@/blog/what-to-pack-for-saturday-soccer/">packing checklist</a>.</li>
-</ol>
-<p>See you on the field — <strong>verso l'alto!</strong></p>
-"""),
-]
+# Approved News & Resources articles — revised December 19, 2026.
+ARTICLES = [{'slug': 'what-to-expect-first-season-ages-3-4',
+  'date': '2026-11-03',
+  'modified': '2026-12-19',
+  'tag': 'Soccer',
+  'title': "Your Child's First Soccer Season: A Parent's Guide",
+  'desc': 'Practical advice for parents of young recreational soccer players, from choosing gear and preparing for a first '
+          'game to handling nerves, competing kindly and supporting children as they learn.',
+  'author': 'Verso Alto Youth Sports',
+  'author_label': 'Verso Alto Youth Sports',
+  'body': '<p>If your child has never played soccer on a team, the first game can feel like a big event. You might be '
+          'wondering whether they will know what to do, whether they need cleats, or whether they will be comfortable '
+          'joining a group of other children.</p>\n'
+          '<p>Here is some advice for getting ready for your first season with Verso Alto. Most of it comes down to keeping '
+          'preparation simple and expectations appropriate for the age of your child.</p>\n'
+          '<h2>You do not need to teach your child soccer before the season</h2>\n'
+          '<p>Your child does not have to arrive knowing the rules. In fact, learning those rules is part of why the league '
+          'exists.</p>\n'
+          '<p>If your three- or four-year-old likes to chase a ball around the yard, that is a fine starting point. At that '
+          'age, children are learning basic coordination, how to stop and start, and how to listen to a coach while there '
+          'are other exciting things going on around them. Some might follow the ball in a group. Some might get '
+          'distracted. A child who wants to take a brief break and return when ready should not feel like they have '
+          'failed.</p>\n'
+          '<p>Five- and six-year-olds begin working more deliberately on controlling the ball, using both feet, making '
+          'passes and understanding simple team responsibilities. Seven- and eight-year-olds can usually practice a little '
+          'more structure, such as spacing and recognizing when to pass rather than dribble.</p>\n'
+          '<p>These are general expectations, not a test of how advanced your child needs to be. Children develop at '
+          "different rates. If you have concerns about a child's readiness or support needs, let us know before the season "
+          'so we can discuss what will help.</p>\n'
+          '<h2>What equipment does my child need?</h2>\n'
+          '<p>You do not need to make a big equipment purchase before the first game.</p>\n'
+          '<ul><li><strong>League jersey:</strong> Wear the jersey provided by Verso Alto.</li><li><strong>Athletic '
+          'bottoms:</strong> Comfortable shorts or pants; solid black is recommended.</li><li><strong>Shin guards:</strong> '
+          'Required. Choose a size that fits your child without restricting their movement.</li><li><strong>Socks:</strong> '
+          'Long enough to cover the shin guards.</li><li><strong>Footwear:</strong> Comfortable athletic shoes or molded '
+          "soccer cleats. Metal studs are not permitted.</li><li><strong>Water bottle:</strong> Label it with your child's "
+          'name.</li></ul>\n'
+          '<p>A size 3 ball is used across our age divisions. If you would like to have a ball at home to practice with, '
+          'that size matches our program. It is not necessary to purchase special training equipment.</p>\n'
+          '<p>Remove unsafe jewelry before playing. If your child has a medical or religious item or protective eyewear '
+          'that needs to stay on, ask the league or coach in advance about securing it safely.</p>\n'
+          '<p>Before buying new cleats, check whether a suitable pair still fits from an older sibling or a friend. Young '
+          "children's feet grow quickly, and secondhand gear in good condition can save families money.</p>\n"
+          '<h2>Getting out the door on Saturday morning</h2>\n'
+          '<p>Arizona mornings can warm up as the season progresses. Pack water, sun protection such as sunscreen and a hat '
+          'for breaks, and any personal items your child requires. A folding chair is useful for spectators. Think about '
+          'shade for your family, while keeping sideline space and field entrances clear.</p>\n'
+          '<p>Plan to arrive at the time your coach requests. Aim to give your child time to put on shin guards, find the '
+          'team, use the restroom and settle in without feeling rushed.</p>\n'
+          '<p>If your child has a medical need or allergy, make sure the appropriate information is communicated through '
+          "the registration process and to the appropriate league personnel. Before sharing snacks, check the team's "
+          'allergy guidance; families should not assume something is safe for everyone. It is perfectly fine to bring a '
+          'snack just for your own child.</p>\n'
+          '<p>Coaches may modify or suspend activity for unsafe conditions. Follow league instructions on hydration, '
+          'weather or field closures rather than expecting a game to continue regardless of conditions.</p>\n'
+          '<h2>The first few minutes may be the hardest</h2>\n'
+          '<p>A child who has been excited for soccer all week might suddenly become nervous when they see the team. Give '
+          'them a little time. Introduce them to the coach, stay in the designated spectator area and let them observe if '
+          'they need a moment. Speak with the coach if your child needs additional support.</p>\n'
+          '<p>Try not to compare your child with a teammate who looks more confident. The first season is not about finding '
+          'out who is the best player. We want children to become comfortable learning alongside others.</p>\n'
+          '<p>A good first game might mean your child took a few kicks, stayed with their team for a little longer than '
+          'expected or left smiling. That counts.</p>\n'
+          '<h2>What helps most from the sideline?</h2>\n'
+          '<p>When several adults are shouting instructions at once, it is difficult for a young player to know what to do. '
+          'Let the coaches handle the instruction and use the sideline to encourage.</p>\n'
+          '<p>A simple “nice try” or “good hustle” can mean a lot. Cheer for a player who makes their first pass, or the '
+          "child who gets back up and keeps going. Give the opposing team the same respect you would want for your child's "
+          'team.</p>\n'
+          '<p>After the game, consider asking what their favorite part was. Let them tell you about the game before you '
+          'give advice. Sometimes the best thing you can say is that you enjoyed watching them play.</p>\n'
+          '<h2>A few important safety expectations</h2>\n'
+          '<p>Shin guards are required. Heading and slide tackles are prohibited in our divisions. If a child is injured or '
+          "is suspected of having a concussion, safety takes priority and the coach must follow the league's procedures, "
+          'including removal from play and no same-day return for a suspected concussion. Written medical clearance is '
+          'required before return. Review our <a href="@/policies/concussion/">concussion policy</a> and the <a '
+          'href="https://www.cdc.gov/heads-up/guidelines/returning-to-sports.html">CDC HEADS UP guidance</a> for more '
+          'information.</p>\n'
+          '<p>We also ask parents to remain mindful of supervision, authorized pickup and field access. Our <a '
+          'href="@/policies/child-protection/">Child Protection &amp; Safe Environment Policy</a> explains what is expected '
+          'of both coaches and families.</p>\n'
+          "<p>Your child's first soccer season should be something to look forward to. Bring what they need, encourage "
+          'them, and give them a chance to find their own joy in the game.</p>\n'
+          '<p><a href="@/sports/soccer/">Learn more about our Spring 2027 soccer program</a>.</p>'},
+ {'slug': 'building-character-through-youth-sports',
+  'date': '2026-09-01',
+  'modified': '2026-12-19',
+  'tag': 'Faith',
+  'title': 'More Than a Game: Building Faith, Character and Confidence Through Youth Sports',
+  'desc': 'Why we designed our recreational league around participation, age-appropriate competition and the Catholic '
+          'virtues that children can practice through ordinary moments on the soccer field.',
+  'author': 'Verso Alto Youth Sports',
+  'author_label': 'Verso Alto Youth Sports',
+  'body': '<p>A soccer ball rolls toward the sideline. A child tries to stop it and misses. Another player picks up the '
+          'play. The first child can either get discouraged and stop trying, or run back and give it another go.</p>\n'
+          '<p>It is a small moment. It is also exactly the kind of moment that makes youth sports worth doing.</p>\n'
+          '<p>Sports provide an opportunity to practice things that children hear about at home, in school and at church. '
+          'It is one thing to talk about perseverance. It is another thing for a child to try a skill that is difficult and '
+          'discover that they can improve with patience and effort.</p>\n'
+          '<p>At Verso Alto, those lessons matter just as much as learning how to pass or shoot.</p>\n'
+          "<h2>Competition has a place in children's sports</h2>\n"
+          '<p>We want children to experience the excitement of a close game, the satisfaction of scoring a goal and the '
+          'determination that comes with trying to do well. Competition can be enjoyable and meaningful.</p>\n'
+          '<p>What we do not want is for the outcome of a game to determine whether a child belongs on the field.</p>\n'
+          '<p>That distinction is important in a league for ages three through eight. Some children will have had years of '
+          'practice in their backyard. Others will have never played. Some will be outgoing and quick to join a group, '
+          'while others will take a little longer.</p>\n'
+          '<p>If the children who are already good at soccer always get the most playing time, the children who need '
+          'practice the most receive fewer opportunities to learn.</p>\n'
+          '<p>Our rules call for approximately equal playing time for available children. We do not have tryouts, season '
+          'standings or playoffs. Coaches can acknowledge goals and encourage children to compete while keeping their focus '
+          'on instruction and fair participation.</p>\n'
+          '<h2>What virtue looks like on the field</h2>\n'
+          '<p>The language of virtue can sound abstract until you see the kinds of situations children face in a game.</p>\n'
+          '<p><strong>Patience</strong> is a child waiting for a turn rather than taking a ball away from a teammate.</p>\n'
+          '<p><strong>Courage</strong> is a player who is nervous stepping onto the field for the first time, then trying '
+          'anyway.</p>\n'
+          '<p><strong>Perseverance</strong> is practicing a pass again after it has not worked the way they wanted.</p>\n'
+          "<p><strong>Humility</strong> is accepting instruction, recognizing someone else's good play or handling a loss "
+          'without blaming teammates.</p>\n'
+          '<p><strong>Charity</strong> is noticing a child who feels left out and including them. It is checking on someone '
+          'who has fallen, or helping a teammate learn something you already know.</p>\n'
+          '<p>We can teach the names of these virtues, but we also need to show children what they look like. A coach who '
+          'corrects a mistake without humiliating the player teaches patience and respect. A parent who reacts calmly to a '
+          'disputed goal shows self-control. A teammate who shares credit for a goal shows humility.</p>\n'
+          '<p>These are choices that adults and children alike can practice throughout the season.</p>\n'
+          '<h2>How faith fits into the program</h2>\n'
+          '<p>Verso Alto is rooted in the Catholic faith. Our games begin with a brief prayer, a simple opportunity to put '
+          'the game in perspective and remember why we have gathered.</p>\n'
+          '<p>It is also important that faith be reflected in how we treat one another after the prayer. How we respond to '
+          'a mistake, speak to another player and welcome a new family tells children something about our beliefs.</p>\n'
+          '<p>Children and families of all faith backgrounds are welcome. We do not require a child to say a prayer or '
+          'belong to a particular church. We hope every family experiences the same atmosphere of encouragement, respect '
+          'and community.</p>\n'
+          '<p>St. Pier Giorgio Frassati is the inspiration for our name. His example reminds us that a relationship with '
+          'God can be lived out in friendships, physical activity, generosity and the everyday parts of our lives.</p>\n'
+          '<h2>The role of parents</h2>\n'
+          '<p>Parents have a tremendous influence over how children experience sports.</p>\n'
+          '<p>If we consistently ask only about the score, it is understandable that a child may come to think the score is '
+          'what matters most. If we recognize effort, kindness and improvement as well, children have more opportunities to '
+          'learn what we value.</p>\n'
+          '<p>You might ask your child after the game:</p>\n'
+          '<ul><li>What did you enjoy the most today?</li><li>What was something new you tried?</li><li>Did you help '
+          'someone, or did someone help you?</li><li>Is there anything you would like to practice together?</li></ul>\n'
+          '<p>Not every Saturday needs a formal lesson or a conversation about virtue. Sometimes children just want to tell '
+          'you about a friend they made, go home and eat lunch. That is fine, too.</p>\n'
+          '<p>We hope our children develop a genuine love of playing sports. We also hope they learn to work alongside '
+          'others, to be willing to try something difficult and to carry the values they practice on the field into the '
+          'rest of their lives.</p>\n'
+          '<p>Those are the kinds of victories that last longer than a season.</p>\n'
+          '<p><a href="@/blog/welcome-to-verso-alto-youth-sports/">Read the story behind Verso Alto</a> or <a '
+          'href="@/sports/soccer/">learn about our soccer program</a>.</p>'},
+ {'slug': 'why-coach-youth-sports',
+  'date': '2026-10-20',
+  'modified': '2026-12-19',
+  'tag': 'Community',
+  'title': 'Making a Difference: Volunteer Coaching at Verso Alto',
+  'desc': 'An invitation to parents and community members to serve as volunteer coaches, with a realistic explanation of '
+          'what coaching young recreational soccer players involves and the responsibilities that come with working with '
+          'children.',
+  'author': 'Verso Alto Youth Sports',
+  'author_label': 'Verso Alto Youth Sports',
+  'body': '<p>When you think about volunteering as a youth soccer coach, you might picture someone who has played soccer '
+          'for years, knows every rule of the game and has a long list of drills ready to go.</p>\n'
+          '<p>That is one kind of coach. It is not the only kind our league needs.</p>\n'
+          '<p>A good coach for young recreational players may be a parent who enjoys teaching children, who can organize a '
+          'short activity and who is willing to be patient when that activity does not go quite as planned.</p>\n'
+          '<p>As we prepare for our inaugural season in Gilbert, we are looking for people who want to help create a good '
+          'experience for the children and families of Verso Alto.</p>\n'
+          '<h2>What coaching young players actually involves</h2>\n'
+          '<p>For the youngest division, much of coaching is teaching: how to stop the ball, how to kick toward a goal and '
+          'how to pay attention when a teammate is playing. Instructions need to be brief and understandable. Activities '
+          'should allow children to move and participate instead of standing in long lines.</p>\n'
+          '<p>The middle division introduces a little more teamwork and structure. The oldest division gives children '
+          'opportunities to think about positions, passing and simple decisions during the game.</p>\n'
+          '<p>A coach does not need to turn every young player into an accomplished athlete. The job is to help all the '
+          'children on the team make progress, enjoy participating and learn how to conduct themselves respectfully.</p>\n'
+          '<p>A typical coaching role includes:</p>\n'
+          "<ul><li>Becoming familiar with the rules for the team's age division.</li><li>Organizing age-appropriate "
+          'activities and communicating any practice plans.</li><li>Encouraging children during games, explaining rules and '
+          'modeling sportsmanship.</li><li>Planning substitutions to give children approximately equal playing '
+          "time.</li><li>Communicating schedules and relevant team updates with parents.</li><li>Following the league's "
+          'supervision, safety and conduct requirements.</li></ul>\n'
+          '<p>Our game formats keep the coach involved on the field, subject to the rules and approved supervision '
+          'arrangements. Coaches should be prepared to adapt activities when children need more instruction or a change of '
+          'pace.</p>\n'
+          '<h2>Head coach or assistant?</h2>\n'
+          '<p>If you are comfortable organizing a team and communicating with parents, consider volunteering as a head '
+          'coach.</p>\n'
+          '<p>An assistant coach can help supervise players, demonstrate activities, organize equipment and rotations, and '
+          'make it easier to give every child the attention they need. That can be an especially helpful role for someone '
+          'new to coaching.</p>\n'
+          '<p>Even if you are unsure which role suits you, reach out. We would rather have a conversation about your '
+          'availability and experience than have you assume that you cannot contribute.</p>\n'
+          '<h2>The commitment</h2>\n'
+          '<p>Our Spring 2027 games are scheduled on Saturday mornings, April 3–May 15, at McQueen Park. Coaches should '
+          "plan to be available for their team's assigned games and discuss practice arrangements and other "
+          'responsibilities with league leadership.</p>\n'
+          '<p>If your schedule makes it difficult to attend certain Saturdays, let us know before committing to a role. '
+          'Consistent supervision and communication are important for families, and any assignments need to account for '
+          'actual availability.</p>\n'
+          '<p>We intend to provide coaches with league rules and guidance appropriate to their age groups. You can already '
+          'read the <a href="@/sports/soccer/#soccer-rules">Soccer Rules &amp; Guidelines</a>, which explain game formats, '
+          'conduct, playing time, substitutions, equipment and safety.</p>\n'
+          '<h2>Coaching in a Catholic youth sports league</h2>\n'
+          '<p>Our Catholic identity is central to the organization. Coaches lead a brief prayer before games and are '
+          'expected to model the values we hope our children develop.</p>\n'
+          '<p>That means being patient when a child needs help, encouraging every player, treating opponents with respect '
+          'and accepting that learning does not happen at the same pace for everyone.</p>\n'
+          "<p>We welcome families of all faith backgrounds. Coaches must respect each child's dignity and should understand "
+          'that children are not required to recite a prayer to participate.</p>\n'
+          '<p>We are looking for adults who can support the mission of the league and demonstrate these values through the '
+          'way they coach.</p>\n'
+          '<h2>The responsibilities that come with working with children</h2>\n'
+          '<p>Volunteering as a coach is a position of trust. Before beginning their duties, adult coaches and assistant '
+          'coaches must complete an approved background screening and fulfill applicable league screening and training '
+          'requirements.</p>\n'
+          '<p>Our <a href="@/policies/child-protection/">Child Protection &amp; Safe Environment Policy</a> also addresses '
+          'appropriate supervision, observable interactions, adult-child boundaries, reporting concerns and communication '
+          'through parents or guardians. Coaches are expected to know and follow these requirements, along with our <a '
+          'href="@/policies/concussion/">Concussion Awareness &amp; Player Safety Policy</a>.</p>\n'
+          '<p>Expressing interest in coaching is the first step, not authorization to begin working with a team. We will '
+          'communicate the applicable onboarding requirements and next steps before an approved coach assumes their '
+          'duties.</p>\n'
+          '<h2>Interested in helping?</h2>\n'
+          '<p>Please contact us at <strong>info@versoaltoyouthsports.com</strong> and tell us a little about yourself, '
+          'which age division interests you and whether you would prefer a head coach or assistant role.</p>\n'
+          '<p>If you are a parent registering a child, you can also indicate your interest in coaching on the registration '
+          'form.</p>\n'
+          '<p>A small organization like ours depends on people who are willing to give their time and help build something '
+          'for the next generation. You do not have to be a professional soccer coach to make a meaningful contribution. '
+          'You do need to be dependable, willing to learn and committed to the children entrusted to your care.</p>\n'
+          '<p>If that sounds like something you would enjoy, we would love to hear from you.</p>\n'
+          '<p><a href="@/contact/">Contact Verso Alto Youth Sports</a>.</p>'}]

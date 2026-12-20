@@ -16,7 +16,21 @@ sys.path.insert(0, SRC)
 from cities import REGIONS
 from articles1 import ARTICLES as A1
 from articles2 import ARTICLES as A2
-ARTICLES = sorted(A1 + A2, key=lambda a: a['date'], reverse=True)
+ARTICLES = A1 + A2  # Featured editorial order
+ARTICLE_REDIRECTS = {'/blog/what-verso-l-alto-means/': '/blog/welcome-to-verso-alto-youth-sports/',
+ '/blog/arizona-heat-safety-for-youth-sports/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/best-age-to-start-soccer/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/what-to-pack-for-saturday-soccer/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/sun-safety-for-kids-in-arizona/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/recreational-vs-club-soccer-phoenix/': '/blog/building-character-through-youth-sports/',
+ '/blog/monsoon-season-outdoor-sports-safety/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/concussion-awareness-for-parents/': '/policies/concussion/',
+ '/blog/healthy-game-day-snacks/': '/blog/what-to-expect-first-season-ages-3-4/',
+ '/blog/sideline-etiquette-for-parents/': '/blog/building-character-through-youth-sports/',
+ '/blog/why-we-dont-hold-tryouts/': '/blog/building-character-through-youth-sports/',
+ '/blog/benefits-of-multi-sport-kids/': '/sports/',
+ '/blog/faith-at-home-after-the-game/': '/blog/building-character-through-youth-sports/',
+ '/blog/choosing-soccer-cleats-and-shin-guards/': '/blog/what-to-expect-first-season-ages-3-4/'}
 CITIES = [dict(c, region=rid, region_name=rname) for rid, rname, _, cs in REGIONS for c in cs]
 CITY_SLUGS = {re.sub(r'[^a-z0-9]+', '-', c['name'].lower()).strip('-') for c in CITIES}
 
@@ -95,7 +109,7 @@ def post_card(a, i=0):
     vb = '0 0 1680 1085' if ic == 'logo' else '0 0 100 100'
     return f'''<a class="post-card reveal" style="transition-delay:{(i%3)*.08:.2f}s" data-tag="{a['tag']}" href="@/blog/{a['slug']}/">
   <div class="post-art t-{a['tag']}"><svg class="big" viewBox="{vb}" aria-hidden="true"><use href="#{ic}"/></svg><span class="tagpill">{a['tag']}</span></div>
-  <div class="post-body"><time datetime="{a['date']}">{fmt_date(a['date'])}</time><h3>{esc(a['title'])}</h3><p>{esc(a['desc'])}</p><span class="more">Read article →</span></div></a>'''
+  <div class="post-body"><time datetime="{a['modified']}">Updated {fmt_date(a['modified'])}</time><h3>{esc(a['title'])}</h3><p>{esc(a['desc'])}</p><span class="more">Read article →</span></div></a>'''
 
 def phero(eyebrow, title_html, lead, crumbs=None, extra='', bg=None, orb='var(--gold)'):
     c = ''
@@ -121,11 +135,11 @@ def nav(section, current):
     def dd(key, label, items):
         return f'<div class="dd">{t(key, label)}<div class="dd-menu">{items}</div></div>'
     sport_items = ''.join(f'<a href="@{ROUTES[s["key"]]}"><svg><use href="#{s["icon"]}"/></svg><span>{s["name"]}<small class="{"live" if s.get("live") else ""}">{s["status"]}</small></span></a>' for s in SPORTS) + f'<hr/><a class="plain" href="@/sports/">All sports →</a>'
-    about_items = f'<a class="plain" href="@/about/">About us</a><a class="plain" href="@/blog/">Blog</a>'
+    about_items = f'<a class="plain" href="@/about/">About us</a><a class="plain" href="@/blog/">News &amp; Resources</a>'
     faq_items = f'<a class="plain" href="@/faq/">FAQ</a><a class="plain" href="@/policies/">Policies &amp; Forms</a><a class="plain" href="@/policies/privacy/">Privacy Policy</a><a class="plain" href="@/policies/refund/">Refund Policy</a>'
     sup_items = f'<a class="plain" href="@/support/#give-once">One-time gift</a><a class="plain" href="@/support/#monthly">Monthly giving</a><a class="plain" href="@/support/#sponsors">Sponsors</a><a class="plain" href="@/support/#other-ways">Other ways to help</a>'
     desktop = f'''<nav class="tabs" id="tabs" aria-label="Main"><span class="pill"></span>
-      {t('home','Home')}{dd('sports','Sports',sport_items)}{dd('about','About',about_items)}{t('blog','Blog')}{dd('faq','FAQ',faq_items)}{dd('support','Support',sup_items)}{t('contact','Contact')}
+      {t('home','Home')}{dd('sports','Sports',sport_items)}{dd('about','About',about_items)}{t('blog','News &amp; Resources')}{dd('faq','FAQ',faq_items)}{dd('support','Support',sup_items)}{t('contact','Contact')}
     </nav>'''
     def mi(key, label):
         return f'<div class="mm-item"><a href="@{ROUTES[key]}" class="{"active" if section == key else ""}">{label}</a></div>'
@@ -138,8 +152,8 @@ def nav(section, current):
     mobile = f'''<nav id="mobileMenu" aria-label="Mobile">
   {mi('home','Home')}
   {mg('sports','Sports',sports_links)}
-  {mg('about','About',[('/about/','About us'),('/blog/','Blog')])}
-  {mi('blog','Blog')}
+  {mg('about','About',[('/about/','About us'),('/blog/','News &amp; Resources')])}
+  {mi('blog','News &amp; Resources')}
   {mg('faq','FAQ',[('/faq/','FAQ'),('/policies/','Policies &amp; Forms'),('/policies/privacy/','Privacy Policy'),('/policies/refund/','Refund Policy')])}
   {mg('support','Support',[('/support/','Ways to give'),('/support/#give-once','One-time gift'),('/support/#monthly','Monthly giving'),('/support/#sponsors','Sponsors')])}
   {mi('contact','Contact')}
@@ -161,7 +175,7 @@ def footer():
         <p style="color:var(--muted);margin-top:1.2rem;max-width:360px">A Christ-centered, nonprofit youth sports league serving families in Gilbert, Mesa, Chandler, Queen Creek and across Arizona's East Valley. Faith · Community · Sports. To the Heights!</p>
         <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;color:white"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700" href="https://www.instagram.com/verso_alto_youth_sports/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700" href="https://www.facebook.com/profile.php?id=61597165126596" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">News &amp; Resources</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
       <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/flag-football/">Flag Football (coming soon)</a></li><li><a class="interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
       <div><h4>Serving</h4><ul><li><a href="@/service-area/">Areas We Serve</a></li></ul></div>
       <div><h4>Families</h4><ul><li><a href="@/policies/">Policies &amp; Forms</a></li><li><a href="@/policies/privacy/">Privacy Policy</a></li><li><a href="@/policies/refund/">Refund Policy</a></li><li><a href="mailto:info@versoaltoyouthsports.com">Email us</a></li><li><a href="tel:+14804930639">(480) 493-0639</a></li></ul></div>
@@ -199,6 +213,7 @@ def render(p):
         legacy_routes = {p['path'].strip('/'): p['path'] for p in PAGES if p['path'] != '/'}
         legacy_routes.update({k: v for k, v in ROUTES.items() if k != 'home'})
         legacy_routes['sports/football'] = ROUTES['football']
+        legacy_routes.update({old.strip('/'): new for old, new in ARTICLE_REDIRECTS.items()})
         mapping = json.dumps({k: rel('/', v) for k, v in legacy_routes.items()})
         redirect = r"""<script>
 (() => {
@@ -385,9 +400,9 @@ home_extra = f'''
   </section>
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">From the blog</span><h2 class="display">Tips for Arizona <span class="grad">sports families</span></h2><p>Heat safety, ESA how-tos, faith at home, and everything you need for game day.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow">News &amp; Resources</span><h2 class="display">Tips for Arizona <span class="grad">sports families</span></h2><p>Our story, Arizona ESA guidance and practical information for soccer families.</p></div>
       <div class="posts">{latest}</div>
-      <p class="note reveal"><a href="@/blog/" style="color:var(--gold);font-weight:800">See all articles →</a></p>
+      <p class="note reveal"><a href="@/blog/" style="color:var(--gold);font-weight:800">Explore News &amp; Resources →</a></p>
     </div>
   </section>
 '''
@@ -417,7 +432,7 @@ for key, title, desc in [
         b = b.replace('Kids build real soccer skills while they grow in faith and character.', 'Our Catholic tradition and Christian values shape how we play. Coaches teach kids to encourage teammates, respect opponents and welcome newcomers. Our 3–4 division introduces preschoolers to soccer with short, four-on-four games.')
     b = re.sub(r'<a href="@/sports/" class="back">← All sports</a><br/>', f'<nav class="crumbs"><a href="@/">Home</a><span class="sep">/</span><a href="@/sports/">Sports</a><span class="sep">/</span><span>{next(x['name'] for x in SPORTS if x['key'] == key)}</span></nav>', b)
     related = [a for a in ARTICLES if key in a['body'] or (key == 'soccer' and a['tag'] == 'Soccer')][:3]
-    if key != 'soccer': related = [a for a in ARTICLES if a['slug'] in ('benefits-of-multi-sport-kids', 'why-we-dont-hold-tryouts', 'building-character-through-youth-sports')]
+    if key != 'soccer': related = [a for a in ARTICLES if a['slug'] in ('welcome-to-verso-alto-youth-sports', 'building-character-through-youth-sports', 'why-coach-youth-sports')]
     b += f'''
   <section class="sec" style="padding-top:0">
     <div class="wrap">
@@ -432,7 +447,7 @@ for key, title, desc in [
 ab = sec('about')
 ab = ab.replace('<span class="eyebrow">About us</span>', '<nav class="crumbs"><a href="@/">Home</a><span class="sep">/</span><span>About</span></nav>\n      <span class="eyebrow">About us</span>')
 ab = ab.replace('<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>',
- '<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>\n        <p style="color:var(--muted);margin-top:1rem">Based in Gilbert and serving families across Arizona\'s East Valley — including Mesa, Chandler, Queen Creek and Tempe — we\'re starting with <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> and growing into an all-sport league. Read our story on the <a href="@/blog/" style="color:var(--gold);font-weight:700">blog</a>.</p>')
+ '<p style="color:var(--muted);margin-top:1rem">We pursue excellence in sport, faith, character, and service. Children and families of all faiths are welcome.</p>\n        <p style="color:var(--muted);margin-top:1rem">Based in Gilbert and serving families across Arizona\'s East Valley — including Mesa, Chandler, Queen Creek and Tempe — we\'re starting with <a href="@/sports/soccer/" style="color:var(--gold);font-weight:700">co-ed youth soccer</a> and growing into an all-sport league. Read <a href="@/blog/welcome-to-verso-alto-youth-sports/" style="color:var(--gold);font-weight:700">our story</a>.</p>')
 page('/about/', 'About Us — Faith-Based Youth Sports in Arizona', 'Verso Alto Youth Sports, Inc. is an Arizona 501(c)(3) nonprofit providing affordable, Christ-centered youth sports for East Valley families. Inspired by St. Pier Giorgio Frassati.', ab, 'about')
 
 # FAQ
@@ -576,14 +591,12 @@ page('/service-area/', 'Service Area — Youth Sports Across Maricopa County, AZ
      f"Verso Alto Youth Sports serves {len(CITIES)} cities and towns across Maricopa County, AZ — Gilbert, Mesa, Chandler, Queen Creek, Tempe, Phoenix, Scottsdale, Glendale, Peoria and more.",
      sa, 'about', ld=SA_LD)
 
-ART_POOL = ['spring-2027-soccer-season-preview', 'using-arizona-esa-funds-for-youth-sports', 'arizona-heat-safety-for-youth-sports',
-            'best-age-to-start-soccer', 'why-we-dont-hold-tryouts', 'what-to-pack-for-saturday-soccer', 'recreational-vs-club-soccer-phoenix',
-            'benefits-of-multi-sport-kids', 'sun-safety-for-kids-in-arizona', 'what-verso-l-alto-means']
+ART_POOL = ['welcome-to-verso-alto-youth-sports', 'using-arizona-esa-funds-for-youth-sports', 'spring-2027-soccer-season-preview', 'what-to-expect-first-season-ages-3-4', 'building-character-through-youth-sports', 'why-coach-youth-sports']
 ABY = {a['slug']: a for a in ARTICLES}
 for ci, c in enumerate(CITIES):
     name, sl = c['name'], slug(c['name'])
     near = ''.join(f'<a class="chip" href="@/service-area/{slug(n)}/">{esc(n)}, AZ</a>' for n in c['nearby'])
-    picks = [ABY[ART_POOL[(ci + k) % len(ART_POOL)]] for k in (0, 3, 6)]
+    picks = [ABY[ART_POOL[(ci + k) % len(ART_POOL)]] for k in (0, 2, 4)]
     where = ("just minutes from our planned East Valley fields" if c.get('home') else
              "a drive away from our East Valley fields — and we hope to bring programs closer as we grow")
     body = phero(f'Youth sports in {esc(name)}, AZ', f'<span>{esc(name)}</span>', esc(c['tag']),
@@ -646,9 +659,9 @@ for ci, c in enumerate(CITIES):
 # BLOG INDEX
 tags = ['All'] + sorted({a['tag'] for a in ARTICLES})
 chips = ''.join(f'<button class="chip{" on" if t == "All" else ""}" data-filter="{t}">{t}</button>' for t in tags)
-bl = phero('Blog', '<span>The</span> <span class="grad" style="animation-delay:.1s">sideline</span>',
-  'Tips, stories, and guides for Arizona youth sports families — heat safety, Arizona ESA, faith at home, game-day checklists, and news from Verso Alto.',
-  crumbs=[('Home', '/'), ('Blog', None)], orb='var(--sun)')
+bl = phero('Verso Alto Youth Sports', '<span>News &amp;</span> <span class="grad" style="animation-delay:.1s">Resources</span>',
+  'Our story, league news and practical guides for East Valley families — Arizona ESA, Spring 2027 soccer, faith, sport and volunteering.',
+  crumbs=[('Home', '/'), ('News &amp; Resources', None)], orb='var(--sun)')
 bl += f'''
   <section class="sec" style="padding-top:60px">
     <div class="wrap">
@@ -656,9 +669,9 @@ bl += f'''
       <div class="posts">{''.join(post_card(a, i) for i, a in enumerate(ARTICLES))}</div>
     </div>
   </section>'''
-BLOG_LD = {"@context": "https://schema.org", "@type": "Blog", "name": "Verso Alto Youth Sports Blog", "url": SITE + "/blog/",
-           "blogPost": [{"@type": "BlogPosting", "headline": a['title'], "datePublished": a['date'], "url": f"{SITE}/blog/{a['slug']}/"} for a in ARTICLES]}
-page('/blog/', 'Blog — Tips for Arizona Youth Sports Families', 'Articles for East Valley and Arizona youth sports families: heat safety, Arizona ESA funds, soccer tips, faith at home, and Verso Alto news.', bl, 'blog', ld=BLOG_LD)
+BLOG_LD = {"@context": "https://schema.org", "@type": "Blog", "name": "Verso Alto Youth Sports News & Resources", "url": SITE + "/blog/",
+           "blogPost": [{"@type": "BlogPosting", "headline": a['title'], "datePublished": a['date'], "dateModified": a['modified'], "url": f"{SITE}/blog/{a['slug']}/"} for a in ARTICLES]}
+page('/blog/', 'News & Resources — Arizona Youth Soccer & Families', 'Read our founder story, Arizona ESA guide, Spring 2027 youth soccer details, first-season tips, faith and character, and coaching resources for East Valley families.', bl, 'blog', ld=BLOG_LD)
 
 # ARTICLES
 for a in ARTICLES:
@@ -670,9 +683,9 @@ for a in ARTICLES:
     nb = ''
     newer = ARTICLES[idx - 1] if idx > 0 else None
     older = ARTICLES[idx + 1] if idx + 1 < len(ARTICLES) else None
-    b = phero('Blog', f'<span style="font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1">{esc(a["title"])}</span>', None,
-              crumbs=[('Home', '/'), ('Blog', '/blog/'), (esc(a['tag']), None)], orb='var(--sun)',
-              extra=f'<div class="post-meta"><span class="tagpill t-{a["tag"]}">{a["tag"]}</span><time datetime="{a["date"]}">{fmt_date(a["date"])}</time><span>· {mins} min read</span><span>· By Verso Alto Youth Sports</span></div>')
+    b = phero('News &amp; Resources', f'<span style="font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1">{esc(a["title"])}</span>', None,
+              crumbs=[('Home', '/'), ('News &amp; Resources', '/blog/'), (esc(a['tag']), None)], orb='var(--sun)',
+              extra=f'<div class="post-meta"><span class="tagpill t-{a["tag"]}">{a["tag"]}</span><time datetime="{a["modified"]}">Updated {fmt_date(a["modified"])}</time><span>· {mins} min read</span><span>· By {esc(a["author_label"])}</span></div>')
     b += f'''
   <section class="sec" style="padding-top:60px">
     <div class="wrap">
@@ -688,7 +701,7 @@ for a in ARTICLES:
     </div>
   </section>'''
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a['title'], "description": a['desc'],
-          "datePublished": a['date'], "dateModified": a['date'], "author": {"@type": "Organization", "name": "Verso Alto Youth Sports"},
+          "datePublished": a['date'], "dateModified": a['modified'], "author": {"@type": "Person" if a['author'] == "Stephen Hostutler" else "Organization", "name": a['author']},
           "publisher": {"@type": "Organization", "name": "Verso Alto Youth Sports"}, "mainEntityOfPage": f"{SITE}/blog/{a['slug']}/",
           "keywords": f"{a['tag']}, youth sports, Arizona, East Valley, Gilbert, Mesa, Chandler, faith-based youth sports, Christian youth sports"}
     page(f"/blog/{a['slug']}/", a['title'], a['desc'], b, 'blog', ld=ld)
@@ -834,8 +847,23 @@ else:
       open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(render(p))
   today = datetime.date.today().isoformat()
   sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-      f'  <url><loc>{SITE}{p["path"]}</loc><lastmod>{next((a["date"] for a in ARTICLES if p["path"] == "/blog/"+a["slug"]+"/"), today)}</lastmod></url>\n' for p in PAGES) + '</urlset>\n'
+      f'  <url><loc>{SITE}{p["path"]}</loc><lastmod>{next((a["modified"] for a in ARTICLES if p["path"] == "/blog/"+a["slug"]+"/"), today)}</lastmod></url>\n' for p in PAGES) + '</urlset>\n'
   open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
+  # GitHub Pages has no server-side redirect configuration. Preserve old article URLs
+  # with an immediate meta refresh, canonical target, and descriptive fallback link.
+  assert all(dest in {p['path'] for p in PAGES} for dest in ARTICLE_REDIRECTS.values())
+  for old_path, dest in ARTICLE_REDIRECTS.items():
+      legacy_dir = os.path.join(OUT, old_path.strip('/'))
+      os.makedirs(legacy_dir, exist_ok=True)
+      target = esc(rel(old_path, dest))
+      canonical = esc(SITE + dest)
+      title = esc(next(p['title'] for p in PAGES if p['path'] == dest))
+      with open(os.path.join(legacy_dir, 'index.html'), 'w', encoding='utf-8') as f:
+          f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{canonical}"><title>{title} | Verso Alto Youth Sports</title></head>
+<body><p>This resource has moved. <a href="{target}">Continue to {title}</a>.</p></body></html>''')
   # Retired Google Sites address. Keep it out of the sitemap.
   legacy = os.path.join(OUT, 'home')
   os.makedirs(legacy, exist_ok=True)
