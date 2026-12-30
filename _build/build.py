@@ -11,6 +11,7 @@ SINGLE = '--single' in sys.argv   # one index.html with #hash routes (use until 
 OUT = ARGS[0] if ARGS else os.path.join(ROOT, 'dist')
 SITE = 'https://www.versoaltoyouthsports.com'   # canonical domain (used by separate-pages mode)
 PREVIEW_URL = 'https://sjtwp.github.io/verso-alto-youth-sports'  # where the one-file site lives until the domain is connected
+PORTAL_STYLE = "/* Always-visible family portal button. */\n.portal-cta{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;flex-shrink:0;padding:.55rem .9rem;border-radius:999px;background:#fff;color:#102343;border:2px solid #fff;font-size:.88rem;font-weight:800;white-space:nowrap;text-decoration:none;box-shadow:0 3px 14px #0002;transition:background .2s,color .2s,transform .2s}\n.portal-cta:hover{background:#dfeaf6;transform:translateY(-1px)}\n.portal-cta:focus-visible,.portal-menu-cta:focus-visible{outline:3px solid #9ec9ff;outline-offset:4px}\n.portal-menu-cta{display:block;margin:0 0 .65rem;background:white!important;color:#102343!important}\n@media(min-width:1271px){header .nav{gap:.65rem}header .tabs{gap:.1rem}header .tabs>a,header .tabs .dd>a{padding-inline:.68rem}header .header-brand{width:205px}header .cta-mini{padding-inline:.9rem}}\n@media(max-width:1270px){header .portal-cta{margin-left:auto}header .burger{flex-shrink:0}}\n@media(max-width:600px){header .nav{gap:.5rem}header .header-brand{width:clamp(104px,35vw,166px)}header .portal-cta{padding:.5rem .65rem;font-size:.78rem;gap:.2rem}header .burger{width:42px;height:44px;flex-shrink:0}}\n"
 FORM = 'https://docs.google.com/forms/d/1PZcpAY_OP1VVB4GeXCgl2Py-XU9SOIxdt931PGv9zgM/viewform'
 sys.path.insert(0, SRC)
 from cities import REGIONS
@@ -140,7 +141,6 @@ def nav(section, current):
     sup_items = f'<a class="plain" href="@/support/#give-once">One-time gift</a><a class="plain" href="@/support/#monthly">Monthly giving</a><a class="plain" href="@/support/#sponsors">Sponsors</a><a class="plain" href="@/support/#other-ways">Other ways to help</a>'
     desktop = f'''<nav class="tabs" id="tabs" aria-label="Main"><span class="pill"></span>
       {t('home','Home')}{dd('sports','Sports',sport_items)}{dd('about','About',about_items)}{t('blog','News &amp; Resources')}{dd('faq','FAQ',faq_items)}{dd('support','Support',sup_items)}{t('contact','Contact')}
-      <a href="https://myversoalto.versoaltoyouthsports.com/" aria-label="My Verso Alto Parent Portal" style="padding-inline:.72rem">Portal</a>
     </nav>'''
     def mi(key, label):
         return f'<div class="mm-item"><a href="@{ROUTES[key]}" class="{"active" if section == key else ""}">{label}</a></div>'
@@ -151,6 +151,7 @@ def nav(section, current):
       <div class="mm-sub"><div>{sub}</div></div></div>'''
     sports_links = [('/sports/', '<span>All sports</span>')] + [(ROUTES[s['key']], f'<svg><use href="#{s["icon"]}"/></svg><span>{s["name"]}</span><small class="{"live" if s.get("live") else ""}">{s["status"]}</small>') for s in SPORTS]
     mobile = f'''<nav id="mobileMenu" aria-label="Mobile">
+  <a class="mm-cta portal-menu-cta" href="https://myversoalto.versoaltoyouthsports.com/">Parent Portal · My Verso Alto ↗</a>
   {mi('home','Home')}
   {mg('sports','Sports',sports_links)}
   {mg('about','About',[('/about/','About us'),('/blog/','News &amp; Resources')])}
@@ -158,7 +159,6 @@ def nav(section, current):
   {mg('faq','FAQ',[('/faq/','FAQ'),('/policies/','Policies &amp; Forms'),('/policies/privacy/','Privacy Policy'),('/policies/refund/','Refund Policy')])}
   {mg('support','Support',[('/support/','Ways to give'),('/support/#give-once','One-time gift'),('/support/#monthly','Monthly giving'),('/support/#sponsors','Sponsors')])}
   {mi('contact','Contact')}
-  <div class="mm-item"><a href="https://myversoalto.versoaltoyouthsports.com/">My Verso Alto</a></div>
   <a class="mm-cta interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Join the Interest List →</a>
 </nav>'''
     return desktop, mobile
@@ -260,7 +260,7 @@ def render(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
 {rd('favicon.html').strip()}
-<link rel="stylesheet" href="@/assets/site.css?v=soccer-rules" />
+<link rel="stylesheet" href="@/assets/site.css?v=portal-cta" />
 {ld_html}
 </head>
 <body>
@@ -274,6 +274,7 @@ def render(p):
     <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
+    <a class="portal-cta" href="https://myversoalto.versoaltoyouthsports.com/" aria-label="My Verso Alto Parent Portal">Parent Portal <span aria-hidden="true">↗</span></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -774,7 +775,7 @@ def build_single(out_dir):
         full_title = p['title'] if p['home'] else f"{p['title']} | Verso Alto Youth Sports"
         pages_html += f'<div class="page" data-route="{route_of(p["path"])}" data-section="{p["section"]}" data-title="{esc(full_title)}" data-desc="{esc(p["desc"])}">\n{p["body"]}\n</div>\n'
     home = PAGES[0]
-    css = rd('site.css'); js = rd('site.js')
+    css = rd('site.css') + '\n' + PORTAL_STYLE; js = rd('site.js')
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -810,6 +811,7 @@ def build_single(out_dir):
     <a href="@/" class="brand header-brand" aria-label="Verso Alto Youth Sports home">{HEADER_WORDMARK}</a>
     {desktop}
     <a class="cta-mini interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form →</a>
+    <a class="portal-cta" href="https://myversoalto.versoaltoyouthsports.com/" aria-label="My Verso Alto Parent Portal">Parent Portal <span aria-hidden="true">↗</span></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -841,7 +843,7 @@ if SINGLE:
     build_single(OUT)
 else:
   os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-  shutil.copy(os.path.join(SRC, 'site.css'), os.path.join(OUT, 'assets', 'site.css'))
+  with open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8') as f: f.write(rd('site.css') + '\n' + PORTAL_STYLE)
   shutil.copy(os.path.join(SRC, 'site.js'), os.path.join(OUT, 'assets', 'site.js'))
   for p in PAGES:
       d = os.path.join(OUT, p['path'].strip('/'))
