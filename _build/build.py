@@ -140,6 +140,7 @@ def nav(section, current):
     sup_items = f'<a class="plain" href="@/support/#give-once">One-time gift</a><a class="plain" href="@/support/#monthly">Monthly giving</a><a class="plain" href="@/support/#sponsors">Sponsors</a><a class="plain" href="@/support/#other-ways">Other ways to help</a>'
     desktop = f'''<nav class="tabs" id="tabs" aria-label="Main"><span class="pill"></span>
       {t('home','Home')}{dd('sports','Sports',sport_items)}{dd('about','About',about_items)}{t('blog','News &amp; Resources')}{dd('faq','FAQ',faq_items)}{dd('support','Support',sup_items)}{t('contact','Contact')}
+      <a href="https://myversoalto.versoaltoyouthsports.com/" aria-label="My Verso Alto Parent Portal" style="padding-inline:.72rem">Portal</a>
     </nav>'''
     def mi(key, label):
         return f'<div class="mm-item"><a href="@{ROUTES[key]}" class="{"active" if section == key else ""}">{label}</a></div>'
@@ -157,6 +158,7 @@ def nav(section, current):
   {mg('faq','FAQ',[('/faq/','FAQ'),('/policies/','Policies &amp; Forms'),('/policies/privacy/','Privacy Policy'),('/policies/refund/','Refund Policy')])}
   {mg('support','Support',[('/support/','Ways to give'),('/support/#give-once','One-time gift'),('/support/#monthly','Monthly giving'),('/support/#sponsors','Sponsors')])}
   {mi('contact','Contact')}
+  <div class="mm-item"><a href="https://myversoalto.versoaltoyouthsports.com/">My Verso Alto</a></div>
   <a class="mm-cta interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Join the Interest List →</a>
 </nav>'''
     return desktop, mobile
@@ -178,7 +180,7 @@ def footer():
       <div><h4>Explore</h4><ul><li><a href="@/">Home</a></li><li><a href="@/about/">About</a></li><li><a href="@/blog/">News &amp; Resources</a></li><li><a href="@/faq/">FAQ</a></li><li><a href="@/support/">Support</a></li><li><a href="@/contact/">Contact</a></li></ul></div>
       <div><h4>Sports</h4><ul><li><a href="@/sports/soccer/">Youth Soccer</a></li><li><a href="@/sports/baseball/">Baseball (coming soon)</a></li><li><a href="@/sports/basketball/">Basketball (coming soon)</a></li><li><a href="@/sports/flag-football/">Flag Football (coming soon)</a></li><li><a class="interest" data-soccer-registration href="{FORM}" target="_blank" rel="noopener">Interest Form</a></li></ul></div>
       <div><h4>Serving</h4><ul><li><a href="@/service-area/">Areas We Serve</a></li></ul></div>
-      <div><h4>Families</h4><ul><li><a href="@/policies/">Policies &amp; Forms</a></li><li><a href="@/policies/privacy/">Privacy Policy</a></li><li><a href="@/policies/refund/">Refund Policy</a></li><li><a href="mailto:info@versoaltoyouthsports.com">Email us</a></li><li><a href="tel:+14804930639">(480) 493-0639</a></li></ul></div>
+      <div><h4>Families</h4><ul><li><a href="https://myversoalto.versoaltoyouthsports.com/">My Verso Alto Parent Portal</a></li><li><a href="@/policies/">Policies &amp; Forms</a></li><li><a href="@/policies/privacy/">Privacy Policy</a></li><li><a href="@/policies/refund/">Refund Policy</a></li><li><a href="mailto:info@versoaltoyouthsports.com">Email us</a></li><li><a href="tel:+14804930639">(480) 493-0639</a></li></ul></div>
     </div>
     <div class="wrap"><div class="fbig">Verso l'Alto</div>
       <div class="fbottom"><span>© <span id="yr"></span> Verso Alto Youth Sports, Inc. · Arizona 501(c)(3) nonprofit · East Valley, AZ</span><a href="@/policies/privacy/">Privacy Policy</a></div>
