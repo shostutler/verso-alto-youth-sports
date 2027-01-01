@@ -204,6 +204,102 @@ WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": "Ver
 def page(path, title, desc, body, section, ld=None, home=False):
     PAGES.append(dict(path=path, title=title, desc=desc, body=body, section=section, ld=ld, home=home))
 
+
+# Public website analytics. Only the separately configured public GA4 property is used.
+PUBLIC_ANALYTICS = r'''
+<script>
+(() => {
+  'use strict';
+  // Deliberately never load GA on the registration vendor, checkout or parent portal.
+  if (location.protocol !== 'https:' || !['www.versoaltoyouthsports.com','versoaltoyouthsports.com'].includes(location.hostname)) return;
+  const id = 'G-GPXT7MHKEM', key = 'vays_analytics_choice_v1';
+  const disabled = 'ga-disable-' + id;
+  const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  let choice = '', started = false;
+  try { choice = localStorage.getItem(key) || ''; } catch (_) {}
+  if (privacySignal) { window[disabled] = true; return; }
+  function save(value) { choice = value; try { localStorage.setItem(key, value); } catch (_) {} }
+  // Canonical page path, no untrusted query string, hash, form values, user ID or account identifiers.
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const pageLocation = canonical ? new URL(canonical.href).origin + new URL(canonical.href).pathname : location.origin + location.pathname;
+  let referrer = '';
+  try { if (document.referrer) referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
+  const qs = new URLSearchParams(location.search);
+  const source = (qs.get('utm_source') || '').toLowerCase();
+  const medium = (qs.get('utm_medium') || '').toLowerCase();
+  const knownSources = ['google','bing','facebook','instagram','email','newsletter','qr','chatgpt','parish'];
+  const knownMedia = ['organic','social','email','cpc','paid_search','referral','qr','print'];
+  function start() {
+    if (started || choice !== 'yes') return;
+    started = true;
+    window[disabled] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { window.dataLayer.push(arguments); };
+    const g = window.gtag;
+    g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    g('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    g('js',new Date());
+    const config = {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+      cookie_domain:location.hostname,cookie_flags:'SameSite=Lax;Secure',cookie_expires:7776000,
+      page_location:pageLocation,page_referrer:referrer};
+    if (knownSources.includes(source)) config.campaign_source = source;
+    if (knownMedia.includes(medium)) config.campaign_medium = medium;
+    g('config',id,config);
+    g('event','page_view',{send_to:id,page_location:pageLocation,page_referrer:referrer});
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  const banner = document.createElement('section');
+  banner.setAttribute('aria-label','Optional website analytics');
+  banner.hidden = true;
+  banner.style.cssText = 'position:fixed;z-index:125;bottom:12px;left:12px;right:12px;max-width:630px;margin:auto;background:#12264a;border:1px solid #a7b2c3;border-radius:14px;padding:12px 15px;box-shadow:0 6px 24px #0005;color:#fff;font:inherit;font-size:.88rem;text-align:left';
+  banner.innerHTML = '<p style="margin:0 0 8px">Allow optional analytics to help us understand website visits and link clicks? Your registration and portal access work either way. <a href="/policies/privacy/" style="text-decoration:underline">Privacy policy</a></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" data-choice="yes" style="background:#fff;color:#12264a;padding:7px 14px;border-radius:8px;font-weight:700;min-height:44px">Allow analytics</button><button type="button" data-choice="no" style="background:#12264a;color:#fff;border:1px solid #a7b2c3;padding:7px 14px;border-radius:8px;font-weight:700;min-height:44px">No thanks</button></div>';
+  document.body.append(banner);
+  function stop() {
+    window[disabled] = true;
+    if (started && typeof window.gtag === 'function') window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    for (const name of ['_ga','_ga_' + id.slice(2)]) {
+      document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname + '; Secure; SameSite=Lax';
+    }
+  }
+  banner.addEventListener('click', e => {
+    const b = e.target.closest('button[data-choice]');
+    if (!b) return;
+    const prev = choice; save(b.dataset.choice); banner.hidden = true;
+    if (choice === 'yes') { 
+      if (started && prev !== 'yes') { window[disabled] = false; window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}); }
+      else start();
+    } else stop();
+  });
+  const settings = document.createElement('button');
+  settings.type = 'button'; settings.textContent = 'Analytics preferences';
+  settings.style.cssText = 'font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:44px';
+  settings.addEventListener('click', () => { banner.hidden = !banner.hidden; if (!banner.hidden) banner.querySelector('button').focus(); });
+  (document.querySelector('.fbottom') || document.body).append(settings);
+  if (choice === 'yes') start();
+  else if (choice === 'no') window[disabled] = true;
+  else banner.hidden = false;
+  document.addEventListener('click', e => {
+    if (!started || choice !== 'yes' || window[disabled] || typeof window.gtag !== 'function') return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    let u;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (u.protocol !== 'https:') return;
+    let event = '';
+    if (u.hostname === 'forms.fillout.com' && u.pathname.replace(/\/+$/,'') === '/t/osyju2Cwhzus') event = 'registration_click';
+    else if (u.hostname === 'donate.stripe.com') event = 'donation_click';
+    else if (u.hostname === 'myversoalto.versoaltoyouthsports.com') event = 'portal_click';
+    else if (['www.versoaltoyouthsports.com','versoaltoyouthsports.com'].includes(u.hostname) && u.pathname.replace(/\/+$/,'') === '/support') event = 'support_page_click';
+    if (event) window.gtag('event',event,{send_to:id,page_location:pageLocation,page_referrer:referrer});
+  },true);
+})();
+</script>'''
+
 def render(p):
     path = p['path']
     desktop, mobile = nav(p['section'], path)
@@ -380,6 +476,7 @@ def render(p):
 })();
 
 </script></body>''', 1)
+    doc = doc.replace('</body>', PUBLIC_ANALYTICS + '</body>', 1)
     return resolve(doc, path)
 
 # ---------------------------------------------------------------- pages
@@ -482,6 +579,12 @@ pl = pl.replace('<span class="eyebrow">Policies &amp; Forms</span>', '<nav class
 page('/policies/', 'Policies & Forms', 'Privacy, refund, participation waiver, concussion and child protection policies for Verso Alto Youth Sports families in Arizona.', pl, 'faq')
 for k, v in POL.items():
     body = conv_hash_links(rd(f'policy_{k}.html'))
+    if k == 'privacy':
+        body = body.replace('Last Updated: November 14, 2026', 'Last Updated: January 1, 2027', 1)
+        body = body.replace('<h2>12. Parent and Guardian Rights</h2>', '''<h3>Optional website analytics</h3>
+<p>On our public website, adults may choose to allow Google Analytics to use analytics cookies and measure visits, referral sources, page views and clicks on public links so we can understand and improve our outreach. Analytics does not run unless you allow it. It is not installed on the private My Verso Alto portal, registration forms or payment pages by this website, and we do not send child or family details, form contents, account records or payment information to this analytics property. Advertising personalization and advertising cookies are disabled.</p>
+<p>You can decline or change your choice using Analytics preferences at the bottom of the public website. Learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" style="text-decoration:underline">Google's explanation of data use on partner sites</a>.</p>
+<h2>12. Parent and Guardian Rights</h2>''', 1)
     b = phero('Policies &amp; Forms', f'<span style="font-size:clamp(2.4rem,6.5vw,5.6rem)">{esc(v["title"])}</span>', None,
               crumbs=[('Home', '/'), ('Policies &amp; Forms', '/policies/'), (esc(v['title']), None)], orb='var(--sky)')
     b += f'''
